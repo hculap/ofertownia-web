@@ -1,0 +1,14 @@
+bin/
+obj/
+TestResults/
+coverage/
+node_modules/
+.next/
+.turbo/
+.env
+.env.local
+*.user
+.vs/
+.idea/
+*.tsbuildinfo
+next-env.d.ts
