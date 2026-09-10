@@ -250,3 +250,110 @@ a:hover {
   gap: var(--ui-space-2);
   margin-top: auto;
 }
+
+/* StatusBadge */
+
+.ui-badge {
+  display: inline-block;
+  padding: 2px var(--ui-space-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.ui-badge--draft {
+  color: var(--ui-color-muted);
+  background: #eceef2;
+}
+
+.ui-badge--published {
+  color: var(--ui-color-success);
+  background: var(--ui-color-success-soft);
+}
+
+.ui-badge--expired {
+  color: var(--ui-color-warning);
+  background: var(--ui-color-warning-soft);
+}
+
+.ui-badge--archived {
+  color: #3f4654;
+  background: #e2e5eb;
+}
+
+/* Counter */
+
+.ui-counter {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ui-space-1);
+}
+
+.ui-counter__label {
+  font-size: 14px;
+  color: var(--ui-color-muted);
+}
+
+.ui-counter__value {
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Table */
+
+.ui-table-wrapper {
+  overflow-x: auto;
+  background: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius);
+}
+
+.ui-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ui-table__caption {
+  padding: var(--ui-space-3) var(--ui-space-4);
+  font-weight: 600;
+  text-align: start;
+}
+
+.ui-table th,
+.ui-table td {
+  padding: var(--ui-space-2) var(--ui-space-4);
+  text-align: start;
+  vertical-align: top;
+  border-top: 1px solid var(--ui-color-border);
+}
+
+.ui-table thead th {
+  font-size: 14px;
+  color: var(--ui-color-muted);
+  background: var(--ui-color-background);
+}
+
+.ui-table tbody th,
+.ui-table tbody td {
+  font-weight: 400;
+}
+
+.ui-table tbody .ui-table__row--emphasized th,
+.ui-table tbody .ui-table__row--emphasized td {
+  font-weight: 700;
+}
+
+.ui-table .ui-table__cell--end {
+  text-align: end;
+}
+
+.ui-table-empty {
+  padding: var(--ui-space-4);
+  color: var(--ui-color-muted);
+  background: var(--ui-color-surface);
+  border: 1px dashed var(--ui-color-border);
+  border-radius: var(--ui-radius);
+}
