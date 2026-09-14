@@ -3,6 +3,7 @@ export { Counter, type CounterProps } from "./Counter";
 export { Field, type FieldControlProps, type FieldProps } from "./Field";
 export { FormattedDate, type FormattedDateProps } from "./FormattedDate";
 export { StatusBadge, type StatusBadgeProps } from "./StatusBadge";
+export { SidePanel, type SidePanelProps } from "./SidePanel";
 export { Table, type TableColumn, type TableProps } from "./Table";
 export { Tile, type TileProps } from "./Tile";
 export { cx } from "./cx";
