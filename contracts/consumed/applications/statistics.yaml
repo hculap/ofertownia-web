@@ -1,0 +1,148 @@
+openapi: 3.1.0
+info:
+  title: Ofertownia — statystyki ogłoszeń
+  version: 1.0.0
+  description: Kontrakt statystyk ogłoszenia uzgodniony z zespołem panelu pracodawcy.
+servers:
+  - url: http://localhost:5102
+    description: Lokalnie
+paths:
+  /employer/stats/offers:
+    get:
+      operationId: listOfferStats
+      summary: Podsumowanie ogłoszeń pracodawcy
+      description: Tylko ogłoszenia pracodawcy z nagłówka, które mają co najmniej jedną aplikację.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+      responses:
+        "200":
+          description: Podsumowanie dla każdego ogłoszenia.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/OfferStatsSummary"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /employer/offers/{offerId}/stats:
+    get:
+      operationId: getOfferStats
+      summary: Statystyki jednego ogłoszenia
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - name: offerId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Statystyki ogłoszenia.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfferStats"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    DemoEmployerId:
+      name: X-Demo-Employer-Id
+      in: header
+      required: true
+      description: Identyfikator pracodawcy demo.
+      schema:
+        type: integer
+    DemoUserId:
+      name: X-Demo-User-Id
+      in: header
+      required: true
+      description: Identyfikator użytkownika pracodawcy demo.
+      schema:
+        type: integer
+  responses:
+    Unauthorized:
+      description: Brak użytkownika demo.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    NotFound:
+      description: Ogłoszenie innego pracodawcy albo nieistniejące.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+  schemas:
+    SourceCounts:
+      type: object
+      description: Liczby według źródła, z którego kandydat trafił do ogłoszenia lub formularza.
+      required: [list, search, direct]
+      properties:
+        list:
+          type: integer
+        search:
+          type: integer
+        direct:
+          type: integer
+    OfferStatsSummary:
+      type: object
+      required: [offerId, candidates, toReview]
+      properties:
+        offerId:
+          type: integer
+        candidates:
+          type: integer
+          description: Liczba różnych kandydatów, którzy aplikowali na ogłoszenie.
+        toReview:
+          type: integer
+          description: Aplikacje, których nikt z firmy jeszcze nie otworzył i które nie są odrzucone.
+    OfferStats:
+      type: object
+      required: [offerId, applications, candidates, toReview, formViews, applicationsBySource]
+      properties:
+        offerId:
+          type: integer
+        applications:
+          type: integer
+          description: Liczba aplikacji. Aplikacja to jedno zgłoszenie; ten sam kandydat może aplikować kilka razy.
+        candidates:
+          type: integer
+          description: Liczba różnych kandydatów, którzy aplikowali na ogłoszenie.
+        toReview:
+          type: integer
+          description: Aplikacje, których nikt z firmy jeszcze nie otworzył i które nie są odrzucone.
+        formViews:
+          type: object
+          description: Wyświetlenia formularza aplikacji.
+          required: [total, bySource]
+          properties:
+            total:
+              type: integer
+            bySource:
+              $ref: "#/components/schemas/SourceCounts"
+        applicationsBySource:
+          $ref: "#/components/schemas/SourceCounts"
+    ProblemDetails:
+      type: object
+      description: Błąd w formacie RFC 9457.
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string

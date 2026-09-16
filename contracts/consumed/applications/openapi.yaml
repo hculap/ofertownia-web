@@ -1,0 +1,462 @@
+openapi: 3.1.0
+info:
+  title: Ofertownia — usługa aplikacji
+  version: 1.0.0
+  description: |
+    Aplikacje kandydatów na ogłoszenia i ich etapy rekrutacji oraz wyświetlenia formularza aplikacji.
+    Endpointy kandydata wymagają nagłówka `X-Demo-Candidate-Id`, endpointy `/employer/...` nagłówków
+    `X-Demo-Employer-Id` i `X-Demo-User-Id`. Aplikacje innego pracodawcy są zgłaszane jako 404.
+servers:
+  - url: http://localhost:5102
+    description: Lokalnie
+tags:
+  - name: kandydat
+  - name: pracodawca
+paths:
+  /offers/{offerId}/form-views:
+    post:
+      tags: [kandydat]
+      operationId: recordFormView
+      summary: Zapis wyświetlenia formularza aplikacji
+      description: Nagłówek kandydata jest opcjonalny; jeśli jest, zapisujemy identyfikator kandydata.
+      parameters:
+        - $ref: "#/components/parameters/OfferIdPath"
+        - name: X-Demo-Candidate-Id
+          in: header
+          required: false
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source]
+              properties:
+                source:
+                  $ref: "#/components/schemas/Source"
+      responses:
+        "204":
+          description: Wyświetlenie zapisane.
+        "400":
+          $ref: "#/components/responses/ValidationError"
+  /applications:
+    post:
+      tags: [kandydat]
+      operationId: submitApplication
+      summary: Wysłanie aplikacji
+      description: |
+        Wymaga zgody na udział w tej rekrutacji. Ogłoszenie musi przyjmować aplikacje (status `published`).
+        Kandydat może aplikować na to samo ogłoszenie więcej niż raz. Publikuje zdarzenie `ApplicationSubmitted`.
+      parameters:
+        - $ref: "#/components/parameters/DemoCandidateId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "201":
+          description: Aplikacja przyjęta.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmittedApplication"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /candidate/applications:
+    get:
+      tags: [kandydat]
+      operationId: listCandidateApplications
+      summary: Aplikacje kandydata
+      description: Od najnowszej.
+      parameters:
+        - $ref: "#/components/parameters/DemoCandidateId"
+      responses:
+        "200":
+          description: Lista aplikacji.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CandidateApplication"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /employer/offers/{offerId}/applications:
+    get:
+      tags: [pracodawca]
+      operationId: listOfferApplications
+      summary: Aplikacje na ogłoszenie pracodawcy
+      description: Od najnowszej. Ogłoszenie innego pracodawcy lub nieistniejące daje 404.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/OfferIdPath"
+        - name: stage
+          in: query
+          description: Filtr etapu.
+          schema:
+            $ref: "#/components/schemas/Stage"
+      responses:
+        "200":
+          description: Aplikacje na ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfferApplications"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /employer/applications/{id}:
+    get:
+      tags: [pracodawca]
+      operationId: getApplication
+      summary: Szczegóły aplikacji
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/ApplicationId"
+      responses:
+        "200":
+          description: Aplikacja z historią etapów.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /employer/applications/{id}/viewed:
+    post:
+      tags: [pracodawca]
+      operationId: markApplicationViewed
+      summary: Oznaczenie aplikacji jako otwartej
+      description: Ustawia `viewedAt` na teraz, jeśli nie było ustawione.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/ApplicationId"
+      responses:
+        "204":
+          description: Zapisane.
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /employer/applications/{id}/stage:
+    put:
+      tags: [pracodawca]
+      operationId: changeApplicationStage
+      summary: Zmiana etapu aplikacji
+      description: |
+        Ten sam etap co obecny: `changed: false`, bez wpisu w historii i bez zdarzenia. Inny etap: zapis w historii
+        (z identyfikatorem osoby z nagłówka) i zdarzenie `ApplicationStageChanged`. Odrzucenie to etap `rejected`.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/ApplicationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stage]
+              properties:
+                stage:
+                  $ref: "#/components/schemas/Stage"
+      responses:
+        "200":
+          description: Etap po zmianie.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, stage, changed]
+                properties:
+                  id:
+                    type: integer
+                  stage:
+                    $ref: "#/components/schemas/Stage"
+                  changed:
+                    type: boolean
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /employer/applications/{id}/rating:
+    put:
+      tags: [pracodawca]
+      operationId: rateApplication
+      summary: Ocena aplikacji
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/ApplicationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating:
+                  type: integer
+                  minimum: 1
+                  maximum: 5
+      responses:
+        "200":
+          description: Zapisana ocena.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, rating]
+                properties:
+                  id:
+                    type: integer
+                  rating:
+                    type: integer
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  parameters:
+    OfferIdPath:
+      name: offerId
+      in: path
+      required: true
+      schema:
+        type: integer
+    ApplicationId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    DemoCandidateId:
+      name: X-Demo-Candidate-Id
+      in: header
+      required: true
+      description: Identyfikator kandydata demo.
+      schema:
+        type: integer
+    DemoEmployerId:
+      name: X-Demo-Employer-Id
+      in: header
+      required: true
+      description: Identyfikator pracodawcy demo.
+      schema:
+        type: integer
+    DemoUserId:
+      name: X-Demo-User-Id
+      in: header
+      required: true
+      description: Identyfikator użytkownika pracodawcy demo.
+      schema:
+        type: integer
+  responses:
+    ValidationError:
+      description: Nieprawidłowe dane.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ValidationProblemDetails"
+    Unauthorized:
+      description: Brak użytkownika demo.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    NotFound:
+      description: Nie znaleziono.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    Conflict:
+      description: Ogłoszenie nie przyjmuje już aplikacji.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+  schemas:
+    Stage:
+      type: string
+      enum: [new, in_review, interview, offer, hired, rejected]
+    Source:
+      type: string
+      description: Skąd kandydat trafił do ogłoszenia lub formularza.
+      enum: [list, search, direct]
+    ApplicationInput:
+      type: object
+      required: [offerId, source, coverLetter, consentCurrentRecruitment]
+      properties:
+        offerId:
+          type: integer
+        source:
+          $ref: "#/components/schemas/Source"
+        coverLetter:
+          type: string
+          maxLength: 4000
+        consentCurrentRecruitment:
+          type: boolean
+          description: "Musi być `true`, inaczej 400: Zgoda na udział w rekrutacji jest wymagana."
+    SubmittedApplication:
+      type: object
+      required: [id, offerId, stage, submittedAt]
+      properties:
+        id:
+          type: integer
+        offerId:
+          type: integer
+        stage:
+          $ref: "#/components/schemas/Stage"
+        submittedAt:
+          type: string
+          format: date-time
+    CandidateApplication:
+      type: object
+      required: [id, offerId, stage, submittedAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        offerId:
+          type: integer
+        stage:
+          $ref: "#/components/schemas/Stage"
+        submittedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    CandidateSummary:
+      type: object
+      required: [id, displayName, city, anonymized]
+      properties:
+        id:
+          type: integer
+        displayName:
+          type: string
+        city:
+          type: [string, "null"]
+        anonymized:
+          type: boolean
+    OfferApplications:
+      type: object
+      required: [offerId, items]
+      properties:
+        offerId:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, candidate, submittedAt, source, stage, rating, viewed]
+            properties:
+              id:
+                type: integer
+              candidate:
+                $ref: "#/components/schemas/CandidateSummary"
+              submittedAt:
+                type: string
+                format: date-time
+              source:
+                $ref: "#/components/schemas/Source"
+              stage:
+                $ref: "#/components/schemas/Stage"
+              rating:
+                type: [integer, "null"]
+              viewed:
+                type: boolean
+                description: Czy ktoś z firmy otworzył już aplikację.
+    ApplicationDetails:
+      type: object
+      required: [id, offerId, candidate, coverLetter, source, stage, rating, submittedAt, viewedAt, stageHistory]
+      properties:
+        id:
+          type: integer
+        offerId:
+          type: integer
+        candidate:
+          $ref: "#/components/schemas/CandidateSummary"
+        coverLetter:
+          type: string
+        source:
+          $ref: "#/components/schemas/Source"
+        stage:
+          $ref: "#/components/schemas/Stage"
+        rating:
+          type: [integer, "null"]
+        submittedAt:
+          type: string
+          format: date-time
+        viewedAt:
+          type: [string, "null"]
+          format: date-time
+        stageHistory:
+          type: array
+          items:
+            type: object
+            required: [fromStage, toStage, changedByUserId, changedAt]
+            properties:
+              fromStage:
+                $ref: "#/components/schemas/Stage"
+              toStage:
+                $ref: "#/components/schemas/Stage"
+              changedByUserId:
+                type: [integer, "null"]
+              changedAt:
+                type: string
+                format: date-time
+    ProblemDetails:
+      type: object
+      description: Błąd w formacie RFC 9457.
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+    ValidationProblemDetails:
+      allOf:
+        - $ref: "#/components/schemas/ProblemDetails"
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: object
+              description: Komunikaty błędów według pola (nazwy pól w camelCase).
+              additionalProperties:
+                type: array
+                items:
+                  type: string

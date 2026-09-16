@@ -1,0 +1,360 @@
+openapi: 3.1.0
+info:
+  title: Ofertownia — usługa kandydatów
+  version: 1.0.0
+  description: |
+    Profile kandydatów i ich zgody. Endpointy `/candidate/...` wymagają nagłówka `X-Demo-Candidate-Id`.
+    Endpointy `/internal/...` i `/admin/...` są dostępne tylko w sieci wewnętrznej.
+    Numer telefonu jest zapisywany dokładnie tak, jak został podany.
+servers:
+  - url: http://localhost:5103
+    description: Lokalnie
+tags:
+  - name: kandydat
+  - name: wewnętrzne
+  - name: administracja
+paths:
+  /candidate/profile:
+    get:
+      tags: [kandydat]
+      operationId: getProfile
+      summary: Profil kandydata
+      description: Profil zanonimizowany daje 404.
+      parameters:
+        - $ref: "#/components/parameters/DemoCandidateId"
+      responses:
+        "200":
+          description: Profil.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [kandydat]
+      operationId: updateProfile
+      summary: Zmiana profilu
+      description: |
+        Wymagane: imię, nazwisko, e-mail, miasto. Telefon opcjonalny; jeśli podany, musi pasować do
+        `^\+?[0-9]{9,15}$` (komunikat: Nieprawidłowy numer telefonu). Opcjonalne `consents` zmienia zgody
+        tak jak `PUT /candidate/consents`.
+      parameters:
+        - $ref: "#/components/parameters/DemoCandidateId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfileInput"
+      responses:
+        "200":
+          description: Zapisany profil.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /candidate/consents:
+    get:
+      tags: [kandydat]
+      operationId: getConsents
+      summary: Obecny stan zgód
+      description: |
+        Zawsze oba typy zgód; typ nigdy nieustawiony ma `granted: false` i `changedAt: null`.
+      parameters:
+        - $ref: "#/components/parameters/DemoCandidateId"
+      responses:
+        "200":
+          description: Zgody.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConsentList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    put:
+      tags: [kandydat]
+      operationId: updateConsent
+      summary: Zmiana zgody
+      description: Zapis tylko wtedy, gdy wartość różni się od obecnej.
+      parameters:
+        - $ref: "#/components/parameters/DemoCandidateId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsentInput"
+      responses:
+        "200":
+          description: Obecny stan zgód.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConsentList"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /internal/candidates/{id}/summary:
+    get:
+      tags: [wewnętrzne]
+      operationId: getCandidateSummary
+      summary: Podsumowanie kandydata
+      parameters:
+        - $ref: "#/components/parameters/CandidateId"
+      responses:
+        "200":
+          description: Podsumowanie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CandidateSummary"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /internal/candidates/summaries:
+    post:
+      tags: [wewnętrzne]
+      operationId: getCandidateSummaries
+      summary: Podsumowania wielu kandydatów
+      description: Najwyżej 500 identyfikatorów. Zwraca tylko istniejących kandydatów.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids:
+                  type: array
+                  maxItems: 500
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: Podsumowania.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/CandidateSummary"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+  /internal/candidates/{id}/contact:
+    get:
+      tags: [wewnętrzne]
+      operationId: getCandidateContact
+      summary: Kontakt do kandydata
+      description: E-mail tylko przy aktywnej zgodzie na bieżącą rekrutację i profilu niezanonimizowanym.
+      parameters:
+        - $ref: "#/components/parameters/CandidateId"
+      responses:
+        "200":
+          description: Kontakt.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [candidateId, email, consentActive]
+                properties:
+                  candidateId:
+                    type: integer
+                  email:
+                    type: [string, "null"]
+                  consentActive:
+                    type: boolean
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/retention/run:
+    post:
+      tags: [administracja]
+      operationId: runRetention
+      summary: Anonimizacja nieaktywnych profili
+      description: Uruchamiana ręcznie. Anonimizuje profile bez aktywności dłużej niż `Retention:InactiveMonths` miesięcy.
+      responses:
+        "200":
+          description: Liczba zanonimizowanych profili.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [anonymized]
+                properties:
+                  anonymized:
+                    type: integer
+components:
+  parameters:
+    DemoCandidateId:
+      name: X-Demo-Candidate-Id
+      in: header
+      required: true
+      description: Identyfikator kandydata demo.
+      schema:
+        type: integer
+    CandidateId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    ValidationError:
+      description: Nieprawidłowe dane.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ValidationProblemDetails"
+    Unauthorized:
+      description: Brak użytkownika demo.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    NotFound:
+      description: Nie znaleziono.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+  schemas:
+    ConsentType:
+      type: string
+      enum: [current_recruitment, future_recruitment]
+    Profile:
+      type: object
+      required: [id, firstName, lastName, email, phone, city, headline, experience, skills]
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: [string, "null"]
+        phone:
+          type: [string, "null"]
+        city:
+          type: [string, "null"]
+        headline:
+          type: [string, "null"]
+        experience:
+          type: [string, "null"]
+        skills:
+          type: array
+          items:
+            type: string
+    ProfileInput:
+      type: object
+      required: [firstName, lastName, email, city]
+      properties:
+        firstName:
+          type: string
+          maxLength: 60
+        lastName:
+          type: string
+          maxLength: 60
+        email:
+          type: string
+          maxLength: 120
+        phone:
+          type: [string, "null"]
+          pattern: "^\\+?[0-9]{9,15}$"
+        city:
+          type: string
+          maxLength: 60
+        headline:
+          type: [string, "null"]
+          maxLength: 120
+        experience:
+          type: [string, "null"]
+          maxLength: 4000
+        skills:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            maxLength: 40
+        consents:
+          type: array
+          items:
+            $ref: "#/components/schemas/ConsentInput"
+    ConsentInput:
+      type: object
+      required: [type, granted]
+      properties:
+        type:
+          $ref: "#/components/schemas/ConsentType"
+        granted:
+          type: boolean
+    ConsentList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [type, granted, changedAt]
+            properties:
+              type:
+                $ref: "#/components/schemas/ConsentType"
+              granted:
+                type: boolean
+              changedAt:
+                type: [string, "null"]
+                format: date-time
+    CandidateSummary:
+      type: object
+      required: [id, displayName, city, anonymized]
+      properties:
+        id:
+          type: integer
+        displayName:
+          type: string
+          description: Imię i nazwisko; dla profilu zanonimizowanego „Kandydat zanonimizowany”.
+        city:
+          type: [string, "null"]
+        anonymized:
+          type: boolean
+    ProblemDetails:
+      type: object
+      description: Błąd w formacie RFC 9457.
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+    ValidationProblemDetails:
+      allOf:
+        - $ref: "#/components/schemas/ProblemDetails"
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: object
+              description: Komunikaty błędów według pola (nazwy pól w camelCase).
+              additionalProperties:
+                type: array
+                items:
+                  type: string

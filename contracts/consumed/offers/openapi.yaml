@@ -1,0 +1,615 @@
+openapi: 3.1.0
+info:
+  title: Ofertownia — usługa ogłoszeń
+  version: 1.0.0
+  description: |
+    Ogłoszenia pracodawców: publiczna lista i szczegóły dla kandydatów, zarządzanie ogłoszeniami
+    w panelu pracodawcy oraz endpointy wewnętrzne dla innych usług.
+    Ogłoszenie po publikacji jest aktywne przez 30 dni (`expiresAt = publishedAt + 30 dni`).
+    Endpointy `/employer/...` wymagają nagłówków `X-Demo-Employer-Id` i `X-Demo-User-Id`.
+    Endpointy `/internal/...` są dostępne tylko w sieci wewnętrznej i nie wymagają nagłówków.
+servers:
+  - url: http://localhost:5101
+    description: Lokalnie
+tags:
+  - name: publiczne
+  - name: pracodawca
+  - name: wewnętrzne
+paths:
+  /offers:
+    get:
+      tags: [publiczne]
+      operationId: listPublishedOffers
+      summary: Lista opublikowanych ogłoszeń
+      description: |
+        Tylko ogłoszenia w statusie `published`, od najnowszej publikacji (`publishedAt` malejąco, potem `id`
+        malejąco). Bez stronicowania.
+      parameters:
+        - name: q
+          in: query
+          description: Fragment tytułu lub opisu, bez rozróżniania wielkości liter.
+          schema:
+            type: string
+        - name: city
+          in: query
+          description: Miasto, dokładne dopasowanie bez rozróżniania wielkości liter.
+          schema:
+            type: string
+        - name: category
+          in: query
+          description: Kod kategorii.
+          schema:
+            $ref: "#/components/schemas/OfferCategory"
+      responses:
+        "200":
+          description: Lista ogłoszeń.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/OfferListItem"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+  /offers/{id}:
+    get:
+      tags: [publiczne]
+      operationId: getOffer
+      summary: Szczegóły ogłoszenia
+      description: |
+        Dostępne dla ogłoszeń opublikowanych i wygasłych (wygasłe są nadal osiągalne z bezpośredniego linku).
+        Szkic, ogłoszenie archiwalne lub nieistniejące: 404.
+      parameters:
+        - $ref: "#/components/parameters/OfferId"
+      responses:
+        "200":
+          description: Ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OfferDetails"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /offers/{id}/views:
+    post:
+      tags: [publiczne]
+      operationId: recordOfferView
+      summary: Zapis wyświetlenia ogłoszenia
+      description: Dozwolone dla ogłoszeń opublikowanych i wygasłych.
+      parameters:
+        - $ref: "#/components/parameters/OfferId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ViewInput"
+      responses:
+        "204":
+          description: Wyświetlenie zapisane.
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /employer/offers:
+    get:
+      tags: [pracodawca]
+      operationId: listEmployerOffers
+      summary: Ogłoszenia pracodawcy
+      description: Ogłoszenia pracodawcy z nagłówka, sortowane po `coalesce(publishedAt, createdAt)` malejąco.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - name: status
+          in: query
+          description: Filtr statusu. Brak parametru oznacza wszystkie statusy.
+          schema:
+            $ref: "#/components/schemas/OfferStatus"
+      responses:
+        "200":
+          description: Lista ogłoszeń pracodawcy.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/EmployerOffer"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [pracodawca]
+      operationId: createOffer
+      summary: Nowe ogłoszenie (szkic)
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OfferInput"
+      responses:
+        "201":
+          description: Utworzony szkic ogłoszenia.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerOfferDetails"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /employer/offers/{id}:
+    get:
+      tags: [pracodawca]
+      operationId: getEmployerOffer
+      summary: Ogłoszenie pracodawcy
+      description: Ogłoszenie innego pracodawcy jest zgłaszane jako 404, tak jak nieistniejące.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/OfferId"
+      responses:
+        "200":
+          description: Ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerOfferDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [pracodawca]
+      operationId: updateOffer
+      summary: Zmiana treści ogłoszenia
+      description: |
+        Dozwolona dla statusów `draft` i `published`. Wygasłe i archiwalne: 409.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/OfferId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OfferInput"
+      responses:
+        "200":
+          description: Zmienione ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerOfferDetails"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /employer/offers/{id}/publish:
+    post:
+      tags: [pracodawca]
+      operationId: publishOffer
+      summary: Publikacja szkicu
+      description: |
+        Tylko ze statusu `draft`. Ustawia `publishedAt` na teraz i `expiresAt` na 30 dni później,
+        publikuje zdarzenie `OfferPublished`. Inny status: 409.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/OfferId"
+      responses:
+        "200":
+          description: Opublikowane ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerOfferDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /employer/offers/{id}/archive:
+    post:
+      tags: [pracodawca]
+      operationId: archiveOffer
+      summary: Archiwizacja ogłoszenia
+      description: |
+        Ze statusu `published` lub `expired`. Szkic i ogłoszenie już archiwalne: 409.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/OfferId"
+      responses:
+        "200":
+          description: Zarchiwizowane ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerOfferDetails"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /employer/offers/{id}/views/daily:
+    get:
+      tags: [pracodawca]
+      operationId: getOfferDailyViews
+      summary: Dzienne wyświetlenia ogłoszenia
+      description: |
+        Każdy dzień zakresu (także z zerem), rosnąco. `from` domyślnie to dzień publikacji (UTC),
+        `to` domyślnie dzisiaj (UTC). Szkic bez `from`: `from` i `to` równe `null`, pusta lista dni.
+        `from` późniejsze niż `to` albo zakres dłuższy niż 366 dni: 400.
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+        - $ref: "#/components/parameters/OfferId"
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Wyświetlenia dzień po dniu.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DailyViews"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /employer/profile:
+    get:
+      tags: [pracodawca]
+      operationId: getEmployerProfile
+      summary: Pracodawca i osoba z nagłówków
+      parameters:
+        - $ref: "#/components/parameters/DemoEmployerId"
+        - $ref: "#/components/parameters/DemoUserId"
+      responses:
+        "200":
+          description: Dane pracodawcy i osoby.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployerProfile"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /internal/offers/{id}:
+    get:
+      tags: [wewnętrzne]
+      operationId: getInternalOffer
+      summary: Ogłoszenie dla innych usług
+      description: Dowolny status. `acceptsApplications` jest prawdą tylko dla statusu `published`.
+      parameters:
+        - $ref: "#/components/parameters/OfferId"
+      responses:
+        "200":
+          description: Ogłoszenie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InternalOffer"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /internal/employers:
+    get:
+      tags: [wewnętrzne]
+      operationId: listEmployers
+      summary: Pracodawcy i ich użytkownicy
+      responses:
+        "200":
+          description: Lista pracodawców.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/EmployerWithUsers"
+components:
+  parameters:
+    OfferId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    DemoEmployerId:
+      name: X-Demo-Employer-Id
+      in: header
+      required: true
+      description: Identyfikator pracodawcy demo.
+      schema:
+        type: integer
+    DemoUserId:
+      name: X-Demo-User-Id
+      in: header
+      required: true
+      description: Identyfikator użytkownika pracodawcy demo.
+      schema:
+        type: integer
+  responses:
+    ValidationError:
+      description: Nieprawidłowe dane.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ValidationProblemDetails"
+    Unauthorized:
+      description: Brak użytkownika demo.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    NotFound:
+      description: Nie znaleziono.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+    Conflict:
+      description: Operacja niedozwolona w obecnym stanie.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/ProblemDetails"
+  schemas:
+    OfferStatus:
+      type: string
+      enum: [draft, published, expired, archived]
+    OfferCategory:
+      type: string
+      enum: [it, sprzedaz, obsluga-klienta, logistyka, finanse, marketing, administracja]
+    ViewSource:
+      type: string
+      description: Skąd kandydat trafił do ogłoszenia.
+      enum: [list, search, direct]
+    ViewInput:
+      type: object
+      required: [source]
+      properties:
+        source:
+          $ref: "#/components/schemas/ViewSource"
+    OfferListItem:
+      type: object
+      required: [id, title, employerId, employerName, city, category, salaryMin, salaryMax, publishedAt, expiresAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        employerId:
+          type: integer
+        employerName:
+          type: string
+        city:
+          type: string
+        category:
+          $ref: "#/components/schemas/OfferCategory"
+        salaryMin:
+          type: [integer, "null"]
+        salaryMax:
+          type: [integer, "null"]
+        publishedAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+    OfferDetails:
+      allOf:
+        - $ref: "#/components/schemas/OfferListItem"
+        - type: object
+          required: [description, status]
+          properties:
+            description:
+              type: string
+            status:
+              $ref: "#/components/schemas/OfferStatus"
+    EmployerOffer:
+      type: object
+      required: [id, title, city, category, salaryMin, salaryMax, status, createdAt, publishedAt, expiresAt, archivedAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        city:
+          type: string
+        category:
+          $ref: "#/components/schemas/OfferCategory"
+        salaryMin:
+          type: [integer, "null"]
+        salaryMax:
+          type: [integer, "null"]
+        status:
+          $ref: "#/components/schemas/OfferStatus"
+        createdAt:
+          type: string
+          format: date-time
+        publishedAt:
+          type: [string, "null"]
+          format: date-time
+        expiresAt:
+          type: [string, "null"]
+          format: date-time
+        archivedAt:
+          type: [string, "null"]
+          format: date-time
+    EmployerOfferDetails:
+      allOf:
+        - $ref: "#/components/schemas/EmployerOffer"
+        - type: object
+          required: [description]
+          properties:
+            description:
+              type: string
+    OfferInput:
+      type: object
+      required: [title, description, city, category]
+      properties:
+        title:
+          type: string
+          minLength: 5
+          maxLength: 120
+        description:
+          type: string
+          minLength: 1
+          maxLength: 5000
+        city:
+          type: string
+          minLength: 1
+          maxLength: 60
+        category:
+          $ref: "#/components/schemas/OfferCategory"
+        salaryMin:
+          type: [integer, "null"]
+          minimum: 0
+        salaryMax:
+          type: [integer, "null"]
+          minimum: 0
+          description: Nie mniejsze niż `salaryMin`.
+    DailyViews:
+      type: object
+      required: [offerId, from, to, days]
+      properties:
+        offerId:
+          type: integer
+        from:
+          type: [string, "null"]
+          format: date
+        to:
+          type: [string, "null"]
+          format: date
+        days:
+          type: array
+          items:
+            type: object
+            required: [date, views]
+            properties:
+              date:
+                type: string
+                format: date
+              views:
+                type: integer
+    EmployerProfile:
+      type: object
+      required: [employerId, employerName, userId, userDisplayName]
+      properties:
+        employerId:
+          type: integer
+        employerName:
+          type: string
+        userId:
+          type: integer
+        userDisplayName:
+          type: string
+    InternalOffer:
+      type: object
+      required:
+        [id, title, employerId, employerName, employerContactEmail, city, category, status, publishedAt, expiresAt, acceptsApplications]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        employerId:
+          type: integer
+        employerName:
+          type: string
+        employerContactEmail:
+          type: string
+        city:
+          type: string
+        category:
+          $ref: "#/components/schemas/OfferCategory"
+        status:
+          $ref: "#/components/schemas/OfferStatus"
+        publishedAt:
+          type: [string, "null"]
+          format: date-time
+        expiresAt:
+          type: [string, "null"]
+          format: date-time
+        acceptsApplications:
+          type: boolean
+    EmployerWithUsers:
+      type: object
+      required: [id, name, users]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        users:
+          type: array
+          items:
+            type: object
+            required: [id, displayName]
+            properties:
+              id:
+                type: integer
+              displayName:
+                type: string
+    ProblemDetails:
+      type: object
+      description: Błąd w formacie RFC 9457.
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+    ValidationProblemDetails:
+      allOf:
+        - $ref: "#/components/schemas/ProblemDetails"
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: object
+              description: Komunikaty błędów według pola (nazwy pól w camelCase).
+              additionalProperties:
+                type: array
+                items:
+                  type: string
