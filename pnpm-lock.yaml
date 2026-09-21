@@ -78,6 +78,58 @@ importers:
         specifier: 8.74.0
         version: 8.74.0(eslint@10.15.0)(typescript@5.9.3)
 
+  packages/dev-auth:
+    dependencies:
+      '@ofertownia/ui':
+        specifier: workspace:*
+        version: link:../ui
+    devDependencies:
+      '@ofertownia/config':
+        specifier: workspace:*
+        version: link:../config
+      '@testing-library/dom':
+        specifier: 10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: 8.0.0
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.3.8(@types/node@22.20.7)))
+      '@testing-library/react':
+        specifier: 16.3.3
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: 6.3.0
+        version: 6.3.0(vite@8.3.8(@types/node@22.20.7))
+      eslint:
+        specifier: 10.15.0
+        version: 10.15.0
+      jsdom:
+        specifier: 31.0.1
+        version: 31.0.1
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vite:
+        specifier: 8.3.8
+        version: 8.3.8(@types/node@22.20.7)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.3.8(@types/node@22.20.7))
+
   packages/ui:
     devDependencies:
       '@ofertownia/config':
