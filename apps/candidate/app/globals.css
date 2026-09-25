@@ -195,3 +195,39 @@
   border-left-color: var(--ui-color-success);
   background: var(--ui-color-success-soft);
 }
+
+.breadcrumbs {
+  margin: 0 0 var(--ui-space-2);
+  font-size: 14px;
+}
+
+.offer {
+  max-width: 820px;
+  padding: var(--ui-space-5);
+  background: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius);
+}
+
+.offer h1 {
+  margin-bottom: var(--ui-space-1);
+}
+
+.offer__company {
+  margin: 0 0 var(--ui-space-4);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ui-color-muted);
+}
+
+.meta--offer {
+  margin-bottom: var(--ui-space-5);
+}
+
+.offer__section h2 {
+  font-size: 20px;
+}
+
+.offer-description p {
+  margin: 0 0 var(--ui-space-3);
+}
