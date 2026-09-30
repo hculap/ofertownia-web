@@ -231,3 +231,81 @@
 .offer-description p {
   margin: 0 0 var(--ui-space-3);
 }
+
+.narrow {
+  max-width: 720px;
+}
+
+.lead {
+  margin: 0 0 var(--ui-space-5);
+  font-size: 18px;
+  color: var(--ui-color-muted);
+}
+
+.panel,
+.form {
+  margin-bottom: var(--ui-space-5);
+  padding: var(--ui-space-5);
+  background: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius);
+}
+
+.panel h2,
+.form h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-4);
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-3);
+  margin: 0;
+  padding: var(--ui-space-4);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--ui-radius);
+}
+
+.form__group legend {
+  padding: 0 var(--ui-space-1);
+  font-weight: 600;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--ui-space-4);
+}
+
+.form__actions {
+  display: flex;
+  gap: var(--ui-space-2);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--ui-space-3) var(--ui-space-5);
+  margin: 0 0 var(--ui-space-3);
+}
+
+.details dt {
+  font-size: 13px;
+  color: var(--ui-color-muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.link-row {
+  display: flex;
+  gap: var(--ui-space-5);
+}
