@@ -1,4 +1,5 @@
 import "@ofertownia/ui/styles.css";
+import "@ofertownia/ui/layout.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { currentCandidateId } from "@/lib/demo-user";
