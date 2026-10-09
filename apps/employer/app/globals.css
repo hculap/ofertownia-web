@@ -1,0 +1,43 @@
+/* Style panelu pracodawcy. Komponenty i układ stron są w @ofertownia/ui. */
+
+.site-header__product {
+  font-weight: 400;
+  color: var(--ui-color-muted);
+}
+
+.site-header__company {
+  margin: 0;
+  padding: var(--ui-space-1) var(--ui-space-3);
+  font-weight: 600;
+  background: var(--ui-color-accent-soft);
+  border-radius: var(--ui-radius-sm);
+}
+
+.site-header .site-nav {
+  margin-left: auto;
+}
+
+.segmented ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  margin: 0 0 var(--ui-space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.segmented a {
+  display: inline-block;
+  padding: var(--ui-space-1) var(--ui-space-3);
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--ui-color-surface);
+  border: 1px solid var(--ui-color-border);
+  border-radius: 999px;
+}
+
+.segmented a[aria-current="page"] {
+  color: #fff;
+  background: var(--ui-color-accent);
+  border-color: var(--ui-color-accent);
+}
