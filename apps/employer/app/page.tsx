@@ -1,3 +1,4 @@
+import { OfferActions } from "@/components/OfferActions";
 import { OfferTile } from "@/components/OfferTile";
 import { StatusFilter } from "@/components/StatusFilter";
 import { currentEmployer } from "@/lib/demo-user";
@@ -19,7 +20,10 @@ export default async function OffersPage({ searchParams }: { searchParams: Promi
         <ul className="card-grid" aria-label="Lista ogłoszeń">
           {items.map((offer) => (
             <li key={offer.id}>
-              <OfferTile offer={offer} />
+              <OfferTile
+                offer={offer}
+                actions={<OfferActions offer={{ id: offer.id, title: offer.title, status: offer.status }} />}
+              />
             </li>
           ))}
         </ul>

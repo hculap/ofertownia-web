@@ -1,0 +1,63 @@
+"use client";
+
+import { callRoute } from "@/lib/client-api";
+import type { EmployerOffer } from "@ofertownia/api-client";
+import { Button } from "@ofertownia/ui";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+type Action = "publish" | "archive";
+
+export function OfferActions({ offer }: { offer: Pick<EmployerOffer, "id" | "title" | "status"> }) {
+  const router = useRouter();
+  const [pending, setPending] = useState<Action | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const canPublish = offer.status === "draft";
+  const canArchive = offer.status === "published" || offer.status === "expired";
+
+  async function run(action: Action) {
+    if (action === "archive" && !window.confirm(`Zarchiwizować ogłoszenie „${offer.title}”?`)) return;
+    setPending(action);
+    setError(null);
+    const message = await callRoute(`/api/offers/${offer.id}/${action}`, "POST");
+    setPending(null);
+    if (message) {
+      setError(message);
+    } else {
+      router.refresh();
+    }
+  }
+
+  return (
+    <>
+      {canPublish && (
+        <Button
+          size="sm"
+          variant="primary"
+          pending={pending === "publish"}
+          aria-label={`Publikuj ogłoszenie ${offer.title}`}
+          onClick={() => run("publish")}
+        >
+          Publikuj
+        </Button>
+      )}
+      {canArchive && (
+        <Button
+          size="sm"
+          variant="danger"
+          pending={pending === "archive"}
+          aria-label={`Archiwizuj ogłoszenie ${offer.title}`}
+          onClick={() => run("archive")}
+        >
+          Archiwizuj
+        </Button>
+      )}
+      {error && (
+        <p className="action-error" role="alert">
+          {error}
+        </p>
+      )}
+    </>
+  );
+}

@@ -41,3 +41,11 @@
   background: var(--ui-color-accent);
   border-color: var(--ui-color-accent);
 }
+
+.action-error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-color-danger);
+}

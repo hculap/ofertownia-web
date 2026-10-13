@@ -6,6 +6,7 @@ import { OFFERS, server } from "@/test/server";
 import OffersPage from "./page";
 
 vi.mock("next/headers", async () => (await import("@/test/next-mocks")).mockNextHeaders());
+vi.mock("next/navigation", async () => (await import("@/test/next-mocks")).mockNextNavigation());
 
 const offers = [
   employerOffer(),
