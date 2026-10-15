@@ -2,7 +2,8 @@
 
 import { callRoute } from "@/lib/client-api";
 import type { EmployerOffer } from "@ofertownia/api-client";
-import { Button } from "@ofertownia/ui";
+import { Button, buttonClassName } from "@ofertownia/ui";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -13,6 +14,7 @@ export function OfferActions({ offer }: { offer: Pick<EmployerOffer, "id" | "tit
   const [pending, setPending] = useState<Action | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const canEdit = offer.status === "draft" || offer.status === "published";
   const canPublish = offer.status === "draft";
   const canArchive = offer.status === "published" || offer.status === "expired";
 
@@ -31,6 +33,15 @@ export function OfferActions({ offer }: { offer: Pick<EmployerOffer, "id" | "tit
 
   return (
     <>
+      {canEdit && (
+        <Link
+          href={`/offers/${offer.id}/edit`}
+          className={buttonClassName({ size: "sm" })}
+          aria-label={`Edytuj ogłoszenie ${offer.title}`}
+        >
+          Edytuj
+        </Link>
+      )}
       {canPublish && (
         <Button
           size="sm"

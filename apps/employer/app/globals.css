@@ -49,3 +49,7 @@
   font-weight: 600;
   color: var(--ui-color-danger);
 }
+
+.narrow {
+  max-width: 760px;
+}

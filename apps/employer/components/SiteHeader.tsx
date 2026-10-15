@@ -36,6 +36,7 @@ export async function SiteHeader() {
         {profile.status === "fulfilled" && <p className="site-header__company">{profile.value.employerName}</p>}
         <nav className="site-nav" aria-label="Menu panelu">
           <NavLink href="/">Ogłoszenia</NavLink>
+          <NavLink href="/offers/new">Nowe ogłoszenie</NavLink>
         </nav>
         <DemoUserSwitcher
           label="Osoba"

@@ -25,6 +25,13 @@ describe("OfferActions", () => {
 
     rerender(<OfferActions offer={{ id: 105, title: "Księgowa", status: "archived" }} />);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
+
+  it("links to the edit form for drafts and published offers", () => {
+    render(<OfferActions offer={{ id: 101, title: "Programista .NET", status: "published" }} />);
+
+    expect(screen.getByRole("link", { name: "Edytuj ogłoszenie Programista .NET" })).toHaveAttribute("href", "/offers/101/edit");
   });
 
   it("publishes through the route handler and refreshes the page", async () => {
