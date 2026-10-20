@@ -1,5 +1,5 @@
-import type { OfferStatus } from "@ofertownia/api-client";
-import { OFFER_STATUSES } from "@ofertownia/ui";
+import type { ApplicationStage, OfferStatus } from "@ofertownia/api-client";
+import { APPLICATION_STAGES, OFFER_STATUSES } from "@ofertownia/ui";
 
 export type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -16,4 +16,8 @@ export function parseId(value: string): number | null {
 
 export function parseOfferStatus(value: string | undefined): OfferStatus | undefined {
   return (OFFER_STATUSES as readonly string[]).includes(value ?? "") ? (value as OfferStatus) : undefined;
+}
+
+export function parseStage(value: string | undefined): ApplicationStage | undefined {
+  return (APPLICATION_STAGES as readonly string[]).includes(value ?? "") ? (value as ApplicationStage) : undefined;
 }

@@ -1,4 +1,4 @@
-import type { EmployerOffer } from "@ofertownia/api-client";
+import type { EmployerOffer, EmployerOfferDetails, OfferApplication } from "@ofertownia/api-client";
 
 export function employerOffer(overrides: Partial<EmployerOffer> = {}): EmployerOffer {
   return {
@@ -13,6 +13,27 @@ export function employerOffer(overrides: Partial<EmployerOffer> = {}): EmployerO
     publishedAt: "2026-11-15T10:15:00Z",
     expiresAt: "2026-12-15T10:15:00Z",
     archivedAt: null,
+    ...overrides,
+  };
+}
+
+export function employerOfferDetails(overrides: Partial<EmployerOfferDetails> = {}): EmployerOfferDetails {
+  return {
+    ...employerOffer(),
+    description: "Szukamy osoby do rozwoju systemu rozliczeń.\n\nPraca hybrydowa.",
+    ...overrides,
+  };
+}
+
+export function offerApplication(overrides: Partial<OfferApplication> = {}): OfferApplication {
+  return {
+    id: 30001,
+    candidate: { id: 2001, displayName: "Kandydat 1", city: "Warszawa", anonymized: false },
+    submittedAt: "2026-11-20T09:30:00Z",
+    source: "list",
+    stage: "new",
+    rating: null,
+    viewed: false,
     ...overrides,
   };
 }
