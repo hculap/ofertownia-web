@@ -1,4 +1,5 @@
 import { currentEmployer } from "@/lib/demo-user";
+import { getEmployerDirectory } from "@/lib/directory";
 import { employerApis } from "@/lib/services";
 import type { EmployerDirectoryEntry } from "@ofertownia/api-client";
 import { type DemoEmployer, type DemoUserGroup, DemoUserSwitcher, formatEmployer } from "@ofertownia/dev-auth";
@@ -19,13 +20,15 @@ function switcherOptions(directory: EmployerDirectoryEntry[], current: DemoEmplo
 
 export async function SiteHeader() {
   const employer = await currentEmployer();
-  const { offers } = employerApis(employer);
-  const [profile, directory] = await Promise.allSettled([offers.getEmployerProfile(), offers.listEmployers()]);
-  for (const result of [profile, directory]) {
-    if (result.status === "rejected") {
-      console.error("Nagłówek panelu bez danych z usługi ogłoszeń", (result.reason as Error).message);
-    }
-  }
+  const [profile, directory] = await Promise.all([
+    employerApis(employer)
+      .offers.getEmployerProfile()
+      .catch((error: unknown) => {
+        console.error("Nagłówek panelu bez nazwy firmy", error instanceof Error ? error.message : error);
+        return null;
+      }),
+    getEmployerDirectory(),
+  ]);
 
   return (
     <header className="site-header">
@@ -33,7 +36,7 @@ export async function SiteHeader() {
         <Link href="/" className="site-header__brand">
           Ofertownia <span className="site-header__product">dla pracodawców</span>
         </Link>
-        {profile.status === "fulfilled" && <p className="site-header__company">{profile.value.employerName}</p>}
+        {profile && <p className="site-header__company">{profile.employerName}</p>}
         <nav className="site-nav" aria-label="Menu panelu">
           <NavLink href="/">Ogłoszenia</NavLink>
           <NavLink href="/offers/new">Nowe ogłoszenie</NavLink>
@@ -41,7 +44,7 @@ export async function SiteHeader() {
         <DemoUserSwitcher
           label="Osoba"
           current={formatEmployer(employer)}
-          options={switcherOptions(directory.status === "fulfilled" ? directory.value.items : [], employer)}
+          options={switcherOptions(directory, employer)}
         />
       </div>
     </header>

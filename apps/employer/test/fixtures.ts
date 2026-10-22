@@ -1,4 +1,4 @@
-import type { EmployerOffer, EmployerOfferDetails, OfferApplication } from "@ofertownia/api-client";
+import type { ApplicationDetails, EmployerOffer, EmployerOfferDetails, OfferApplication } from "@ofertownia/api-client";
 
 export function employerOffer(overrides: Partial<EmployerOffer> = {}): EmployerOffer {
   return {
@@ -34,6 +34,22 @@ export function offerApplication(overrides: Partial<OfferApplication> = {}): Off
     stage: "new",
     rating: null,
     viewed: false,
+    ...overrides,
+  };
+}
+
+export function applicationDetails(overrides: Partial<ApplicationDetails> = {}): ApplicationDetails {
+  return {
+    id: 30001,
+    offerId: 101,
+    candidate: { id: 2001, displayName: "Kandydat 1", city: "Warszawa", anonymized: false },
+    coverLetter: "Dzień dobry,\n\nchętnie dołączę do zespołu.",
+    source: "list",
+    stage: "in_review",
+    rating: 3,
+    submittedAt: "2026-11-20T09:30:00Z",
+    viewedAt: null,
+    stageHistory: [{ fromStage: "new", toStage: "in_review", changedByUserId: 11, changedAt: "2026-11-21T10:00:00Z" }],
     ...overrides,
   };
 }
