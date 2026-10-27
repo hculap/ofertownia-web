@@ -165,6 +165,10 @@ importers:
         version: 5.1.2(@types/node@22.20.7)(jsdom@31.0.1)(msw@2.15.0(@types/node@22.20.7)(typescript@5.9.3))(vite@8.3.8(@types/node@22.20.7))
 
   packages/api-client:
+    dependencies:
+      msw:
+        specifier: 2.15.0
+        version: 2.15.0(@types/node@22.20.7)(typescript@5.9.3)
     devDependencies:
       '@ofertownia/config':
         specifier: workspace:*
@@ -175,9 +179,6 @@ importers:
       eslint:
         specifier: 10.15.0
         version: 10.15.0
-      msw:
-        specifier: 2.15.0
-        version: 2.15.0(@types/node@22.20.7)(typescript@5.9.3)
       openapi-typescript:
         specifier: 7.13.0
         version: 7.13.0(typescript@5.9.3)

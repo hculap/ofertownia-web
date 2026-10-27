@@ -1,0 +1,156 @@
+{
+  "employers": [
+    {
+      "id": 1,
+      "name": "Kotwica Software",
+      "contactEmail": "rekrutacja@kotwica-software.example.test",
+      "users": [
+        {
+          "id": 11,
+          "displayName": "Użytkownik 11"
+        },
+        {
+          "id": 12,
+          "displayName": "Użytkownik 12"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Szybki Kurier Północ",
+      "contactEmail": "praca@szybki-kurier.example.test",
+      "users": [
+        {
+          "id": 21,
+          "displayName": "Użytkownik 21"
+        },
+        {
+          "id": 22,
+          "displayName": "Użytkownik 22"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": 101,
+      "employerId": 1,
+      "title": "Programista .NET",
+      "description": "Szukamy osoby na stanowisko: Programista .NET. Miejsce pracy: Warszawa.\n\nWymagania: testy automatyczne, React, C#.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Warszawa",
+      "category": "it",
+      "salaryMin": 9200,
+      "salaryMax": 11600,
+      "status": "published",
+      "createdAt": "D-19T07:23",
+      "publishedAt": "D-18T10:15",
+      "expiresAt": "D+12T10:15",
+      "archivedAt": null
+    },
+    {
+      "id": 102,
+      "employerId": 1,
+      "title": "Specjalista ds. obsługi klienta",
+      "description": "Szukamy osoby na stanowisko: Specjalista ds. obsługi klienta. Miejsce pracy: Kraków.\n\nWymagania: komunikacja, język angielski, pakiet biurowy.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Kraków",
+      "category": "obsluga-klienta",
+      "salaryMin": 5700,
+      "salaryMax": 8500,
+      "status": "published",
+      "createdAt": "D-6T06:56",
+      "publishedAt": "D-4T09:40",
+      "expiresAt": "D+26T09:40",
+      "archivedAt": null
+    },
+    {
+      "id": 103,
+      "employerId": 1,
+      "title": "Tester oprogramowania",
+      "description": "Szukamy osoby na stanowisko: Tester oprogramowania. Miejsce pracy: Gdańsk.\n\nWymagania: Docker, testy automatyczne, React.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Gdańsk",
+      "category": "it",
+      "salaryMin": 9500,
+      "salaryMax": 12300,
+      "status": "expired",
+      "createdAt": "D-42T10:48",
+      "publishedAt": "D-40T11:05",
+      "expiresAt": "D-10T11:05",
+      "archivedAt": null
+    },
+    {
+      "id": 104,
+      "employerId": 1,
+      "title": "Analityk biznesowy IT",
+      "description": "Szukamy osoby na stanowisko: Analityk biznesowy IT. Miejsce pracy: Warszawa.\n\nWymagania: TypeScript, testy automatyczne, SQL.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Warszawa",
+      "category": "it",
+      "salaryMin": 9200,
+      "salaryMax": 10800,
+      "status": "expired",
+      "createdAt": "D-76T04:29",
+      "publishedAt": "D-75T08:30",
+      "expiresAt": "D-45T08:30",
+      "archivedAt": null
+    },
+    {
+      "id": 105,
+      "employerId": 1,
+      "title": "Księgowa / Księgowy",
+      "description": "Szukamy osoby na stanowisko: Księgowa / Księgowy. Miejsce pracy: Kraków.\n\nWymagania: Excel, analiza danych, księgowość.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Kraków",
+      "category": "finanse",
+      "salaryMin": 7300,
+      "salaryMax": 9100,
+      "status": "archived",
+      "createdAt": "D-61T08:16",
+      "publishedAt": "D-60T12:00",
+      "expiresAt": "D-30T12:00",
+      "archivedAt": "D-5T14:20"
+    },
+    {
+      "id": 106,
+      "employerId": 1,
+      "title": "Młodszy grafik",
+      "description": "Szukamy osoby na stanowisko: Młodszy grafik. Miejsce pracy: Warszawa.\n\nWymagania: analityka internetowa, Figma, kampanie reklamowe.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Warszawa",
+      "category": "marketing",
+      "salaryMin": 7300,
+      "salaryMax": 9600,
+      "status": "draft",
+      "createdAt": "D-3T16:45",
+      "publishedAt": null,
+      "expiresAt": null,
+      "archivedAt": null
+    },
+    {
+      "id": 107,
+      "employerId": 1,
+      "title": "Specjalista ds. marketingu internetowego",
+      "description": "Szukamy osoby na stanowisko: Specjalista ds. marketingu internetowego. Miejsce pracy: Warszawa.\n\nWymagania: kampanie reklamowe, analityka internetowa, Figma.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Warszawa",
+      "category": "marketing",
+      "salaryMin": 6200,
+      "salaryMax": 9200,
+      "status": "published",
+      "createdAt": "D-6T05:54",
+      "publishedAt": "D-3T07:40",
+      "expiresAt": "D+27T07:40",
+      "archivedAt": null
+    },
+    {
+      "id": 108,
+      "employerId": 2,
+      "title": "Kurier",
+      "description": "Szukamy osoby na stanowisko: Kurier. Miejsce pracy: Gdańsk.\n\nWymagania: planowanie tras, uprawnienia UDT, prawo jazdy kat. C.\n\nOferujemy umowę o pracę, wdrożenie w zespole i pakiet benefitów.",
+      "city": "Gdańsk",
+      "category": "logistyka",
+      "salaryMin": 4700,
+      "salaryMax": 6100,
+      "status": "published",
+      "createdAt": "D-18T06:37",
+      "publishedAt": "D-15T07:50",
+      "expiresAt": "D+15T07:50",
+      "archivedAt": null
+    }
+  ]
+}

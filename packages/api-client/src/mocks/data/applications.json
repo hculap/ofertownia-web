@@ -1,0 +1,3576 @@
+{
+  "candidates": [
+    {
+      "id": 2001,
+      "displayName": "Kandydat 2001",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2002,
+      "displayName": "Kandydat 2002",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2003,
+      "displayName": "Kandydat 2003",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2004,
+      "displayName": "Kandydat zanonimizowany",
+      "city": null,
+      "anonymized": true
+    },
+    {
+      "id": 2008,
+      "displayName": "Kandydat 2008",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2009,
+      "displayName": "Kandydat 2009",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2012,
+      "displayName": "Kandydat 2012",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2013,
+      "displayName": "Kandydat 2013",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2014,
+      "displayName": "Kandydat 2014",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2015,
+      "displayName": "Kandydat 2015",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2017,
+      "displayName": "Kandydat 2017",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2018,
+      "displayName": "Kandydat 2018",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2019,
+      "displayName": "Kandydat 2019",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2022,
+      "displayName": "Kandydat 2022",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2023,
+      "displayName": "Kandydat 2023",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2024,
+      "displayName": "Kandydat 2024",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2025,
+      "displayName": "Kandydat 2025",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2026,
+      "displayName": "Kandydat 2026",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2027,
+      "displayName": "Kandydat 2027",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2028,
+      "displayName": "Kandydat 2028",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2029,
+      "displayName": "Kandydat 2029",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2030,
+      "displayName": "Kandydat 2030",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2031,
+      "displayName": "Kandydat 2031",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2032,
+      "displayName": "Kandydat 2032",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2033,
+      "displayName": "Kandydat 2033",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2034,
+      "displayName": "Kandydat 2034",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2035,
+      "displayName": "Kandydat 2035",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2037,
+      "displayName": "Kandydat 2037",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2038,
+      "displayName": "Kandydat 2038",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2039,
+      "displayName": "Kandydat 2039",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2040,
+      "displayName": "Kandydat 2040",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2041,
+      "displayName": "Kandydat 2041",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2042,
+      "displayName": "Kandydat 2042",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2043,
+      "displayName": "Kandydat 2043",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2045,
+      "displayName": "Kandydat 2045",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2046,
+      "displayName": "Kandydat 2046",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2047,
+      "displayName": "Kandydat 2047",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2048,
+      "displayName": "Kandydat 2048",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2049,
+      "displayName": "Kandydat 2049",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2050,
+      "displayName": "Kandydat 2050",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2051,
+      "displayName": "Kandydat 2051",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2052,
+      "displayName": "Kandydat 2052",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2055,
+      "displayName": "Kandydat 2055",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2056,
+      "displayName": "Kandydat 2056",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2058,
+      "displayName": "Kandydat 2058",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2059,
+      "displayName": "Kandydat 2059",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2061,
+      "displayName": "Kandydat 2061",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2062,
+      "displayName": "Kandydat 2062",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2063,
+      "displayName": "Kandydat 2063",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2064,
+      "displayName": "Kandydat 2064",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2066,
+      "displayName": "Kandydat 2066",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2071,
+      "displayName": "Kandydat 2071",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2074,
+      "displayName": "Kandydat 2074",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2075,
+      "displayName": "Kandydat 2075",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2076,
+      "displayName": "Kandydat 2076",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2077,
+      "displayName": "Kandydat 2077",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2078,
+      "displayName": "Kandydat 2078",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2081,
+      "displayName": "Kandydat 2081",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2082,
+      "displayName": "Kandydat 2082",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2084,
+      "displayName": "Kandydat 2084",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2085,
+      "displayName": "Kandydat 2085",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2087,
+      "displayName": "Kandydat 2087",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2088,
+      "displayName": "Kandydat 2088",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2091,
+      "displayName": "Kandydat 2091",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2094,
+      "displayName": "Kandydat 2094",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2095,
+      "displayName": "Kandydat 2095",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2096,
+      "displayName": "Kandydat 2096",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2098,
+      "displayName": "Kandydat 2098",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2099,
+      "displayName": "Kandydat 2099",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2100,
+      "displayName": "Kandydat 2100",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2101,
+      "displayName": "Kandydat 2101",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2102,
+      "displayName": "Kandydat 2102",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2103,
+      "displayName": "Kandydat 2103",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2104,
+      "displayName": "Kandydat 2104",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2106,
+      "displayName": "Kandydat 2106",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2107,
+      "displayName": "Kandydat 2107",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2108,
+      "displayName": "Kandydat 2108",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2109,
+      "displayName": "Kandydat 2109",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2111,
+      "displayName": "Kandydat 2111",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2114,
+      "displayName": "Kandydat 2114",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2115,
+      "displayName": "Kandydat 2115",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2118,
+      "displayName": "Kandydat 2118",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2119,
+      "displayName": "Kandydat 2119",
+      "city": "Wrocław",
+      "anonymized": false
+    },
+    {
+      "id": 2124,
+      "displayName": "Kandydat 2124",
+      "city": "Kraków",
+      "anonymized": false
+    },
+    {
+      "id": 2125,
+      "displayName": "Kandydat 2125",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2126,
+      "displayName": "Kandydat 2126",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2127,
+      "displayName": "Kandydat 2127",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2130,
+      "displayName": "Kandydat 2130",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2131,
+      "displayName": "Kandydat 2131",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2132,
+      "displayName": "Kandydat 2132",
+      "city": "Poznań",
+      "anonymized": false
+    },
+    {
+      "id": 2134,
+      "displayName": "Kandydat 2134",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2135,
+      "displayName": "Kandydat 2135",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2137,
+      "displayName": "Kandydat 2137",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2138,
+      "displayName": "Kandydat 2138",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2140,
+      "displayName": "Kandydat 2140",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2141,
+      "displayName": "Kandydat 2141",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2142,
+      "displayName": "Kandydat 2142",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2145,
+      "displayName": "Kandydat 2145",
+      "city": "Łódź",
+      "anonymized": false
+    },
+    {
+      "id": 2146,
+      "displayName": "Kandydat 2146",
+      "city": "Warszawa",
+      "anonymized": false
+    },
+    {
+      "id": 2147,
+      "displayName": "Kandydat 2147",
+      "city": "Gdańsk",
+      "anonymized": false
+    },
+    {
+      "id": 2148,
+      "displayName": "Kandydat 2148",
+      "city": "Poznań",
+      "anonymized": false
+    }
+  ],
+  "applications": [
+    {
+      "id": 30001,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2001,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 3,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-17T16:06",
+      "viewedAt": "D-14T08:31",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-14T10:01"
+        }
+      ]
+    },
+    {
+      "id": 30002,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2001,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-3T07:06",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30003,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2002,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-2T11:56",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30004,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2003,
+      "source": "search",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-8T18:33",
+      "viewedAt": "D-6T02:21",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-6T16:12"
+        }
+      ]
+    },
+    {
+      "id": 30005,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2038,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-7T11:12",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30006,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2135,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-14T17:37",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30007,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2061,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-9T15:57",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30008,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2106,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-1T17:12",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30009,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2130,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-3T09:51",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30010,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2032,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-3T09:54",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30011,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2146,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-17T21:47",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30012,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2141,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-7T08:45",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30013,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2059,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-7T08:53",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30014,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2039,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-12T17:20",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30015,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2040,
+      "source": "search",
+      "stage": "interview",
+      "rating": 4,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-12T20:10",
+      "viewedAt": "D-10T11:56",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-10T16:01"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-10T21:30"
+        }
+      ]
+    },
+    {
+      "id": 30016,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2096,
+      "source": "direct",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-15T21:09",
+      "viewedAt": "D-12T13:08",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-10T09:19"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-9T16:30"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-9T18:06"
+        }
+      ]
+    },
+    {
+      "id": 30017,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2033,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-8T12:53",
+      "viewedAt": null,
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-6T01:52"
+        }
+      ]
+    },
+    {
+      "id": 30018,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2056,
+      "source": "list",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-9T13:50",
+      "viewedAt": "D-6T08:57",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-6T21:49"
+        }
+      ]
+    },
+    {
+      "id": 30019,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2147,
+      "source": "search",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-12T21:38",
+      "viewedAt": "D-11T07:02",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-11T09:32"
+        }
+      ]
+    },
+    {
+      "id": 30020,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2012,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-17T22:57",
+      "viewedAt": "D-16T06:35",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-15T21:34"
+        }
+      ]
+    },
+    {
+      "id": 30021,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2041,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 2,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-14T11:25",
+      "viewedAt": "D-12T13:20",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-12T17:58"
+        }
+      ]
+    },
+    {
+      "id": 30022,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2018,
+      "source": "direct",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-3T09:10",
+      "viewedAt": "D-3T20:52",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T08:19"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-1T13:38"
+        }
+      ]
+    },
+    {
+      "id": 30023,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2066,
+      "source": "search",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-3T18:56",
+      "viewedAt": "D-2T08:12",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-2T17:23"
+        }
+      ]
+    },
+    {
+      "id": 30024,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2035,
+      "source": "search",
+      "stage": "interview",
+      "rating": 2,
+      "coverLetter": "",
+      "submittedAt": "D-18T19:54",
+      "viewedAt": "D-17T21:25",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-14T16:11"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-16T20:46"
+        }
+      ]
+    },
+    {
+      "id": 30025,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2062,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-17T15:52",
+      "viewedAt": "D-14T01:41",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-12T21:51"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-13T21:21"
+        }
+      ]
+    },
+    {
+      "id": 30026,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2131,
+      "source": "direct",
+      "stage": "interview",
+      "rating": 4,
+      "coverLetter": "",
+      "submittedAt": "D-15T12:25",
+      "viewedAt": "D-12T04:40",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-10T07:02"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-11T15:18"
+        }
+      ]
+    },
+    {
+      "id": 30027,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2118,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 3,
+      "coverLetter": "",
+      "submittedAt": "D-3T08:21",
+      "viewedAt": "D-2T14:32",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-1T07:11"
+        }
+      ]
+    },
+    {
+      "id": 30028,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2142,
+      "source": "search",
+      "stage": "interview",
+      "rating": 3,
+      "coverLetter": "",
+      "submittedAt": "D-18T14:44",
+      "viewedAt": "D-16T03:33",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-16T09:43"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-16T14:35"
+        }
+      ]
+    },
+    {
+      "id": 30029,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2094,
+      "source": "search",
+      "stage": "interview",
+      "rating": 3,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-14T15:43",
+      "viewedAt": "D-12T16:43",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-10T18:03"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-11T17:32"
+        }
+      ]
+    },
+    {
+      "id": 30030,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2029,
+      "source": "list",
+      "stage": "interview",
+      "rating": 4,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-11T07:05",
+      "viewedAt": "D-10T22:35",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-6T18:31"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-8T19:35"
+        }
+      ]
+    },
+    {
+      "id": 30031,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2071,
+      "source": "direct",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-10T19:31",
+      "viewedAt": "D-9T14:12",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-8T17:21"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-9T19:01"
+        }
+      ]
+    },
+    {
+      "id": 30032,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2084,
+      "source": "search",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-16T18:23",
+      "viewedAt": "D-13T12:07",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-12T14:06"
+        }
+      ]
+    },
+    {
+      "id": 30033,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2042,
+      "source": "direct",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-18T12:11",
+      "viewedAt": "D-18T21:53",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-17T12:03"
+        }
+      ]
+    },
+    {
+      "id": 30034,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2023,
+      "source": "list",
+      "stage": "offer",
+      "rating": 3,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-10T19:44",
+      "viewedAt": "D-9T16:34",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-5T07:10"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-5T09:19"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-7T07:23"
+        }
+      ]
+    },
+    {
+      "id": 30035,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2043,
+      "source": "search",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-11T16:18",
+      "viewedAt": "D-10T20:28",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-6T01:12"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-6T07:56"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-8T19:04"
+        }
+      ]
+    },
+    {
+      "id": 30036,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2101,
+      "source": "list",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-16T07:51",
+      "viewedAt": "D-15T22:04",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-14T18:49"
+        }
+      ]
+    },
+    {
+      "id": 30037,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2100,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-16T10:48",
+      "viewedAt": "D-15T14:00",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-13T18:47"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-14T05:44"
+        }
+      ]
+    },
+    {
+      "id": 30038,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2064,
+      "source": "direct",
+      "stage": "offer",
+      "rating": 2,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-3T10:50",
+      "viewedAt": "D-2T08:03",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30039,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2074,
+      "source": "list",
+      "stage": "interview",
+      "rating": 2,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-12T07:43",
+      "viewedAt": "D-10T02:43",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-8T03:17"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-9T23:19"
+        }
+      ]
+    },
+    {
+      "id": 30040,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2091,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-9T21:11",
+      "viewedAt": "D-8T16:20",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-8T18:46"
+        }
+      ]
+    },
+    {
+      "id": 30041,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2051,
+      "source": "list",
+      "stage": "interview",
+      "rating": 4,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-16T08:51",
+      "viewedAt": "D-13T05:11",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-11T01:39"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-11T09:03"
+        }
+      ]
+    },
+    {
+      "id": 30042,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2009,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-15T18:36",
+      "viewedAt": "D-14T07:47",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-12T14:56"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-13T12:40"
+        }
+      ]
+    },
+    {
+      "id": 30043,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2088,
+      "source": "direct",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-9T19:50",
+      "viewedAt": "D-9T21:23",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-4T22:01"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-5T03:51"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-7T03:59"
+        }
+      ]
+    },
+    {
+      "id": 30044,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2137,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-11T15:24",
+      "viewedAt": "D-9T14:04",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-6T07:47"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-7T09:40"
+        }
+      ]
+    },
+    {
+      "id": 30045,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2102,
+      "source": "search",
+      "stage": "offer",
+      "rating": 3,
+      "coverLetter": "",
+      "submittedAt": "D-6T21:50",
+      "viewedAt": "D-5T15:30",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-1T17:45"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-2T10:43"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-3T05:13"
+        }
+      ]
+    },
+    {
+      "id": 30046,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2140,
+      "source": "search",
+      "stage": "in_review",
+      "rating": 4,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-3T09:40",
+      "viewedAt": "D-2T11:53",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:32"
+        }
+      ]
+    },
+    {
+      "id": 30047,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2052,
+      "source": "list",
+      "stage": "interview",
+      "rating": 5,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-3T07:57",
+      "viewedAt": "D-2T19:22",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30048,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2049,
+      "source": "direct",
+      "stage": "interview",
+      "rating": 4,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-15T11:24",
+      "viewedAt": "D-13T11:26",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-11T15:52"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-12T12:11"
+        }
+      ]
+    },
+    {
+      "id": 30049,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2026,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 3,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-8T22:19",
+      "viewedAt": "D-6T17:14",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-4T13:15"
+        }
+      ]
+    },
+    {
+      "id": 30050,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2022,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 5,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-10T12:38",
+      "viewedAt": "D-8T02:26",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-7T22:59"
+        }
+      ]
+    },
+    {
+      "id": 30051,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2027,
+      "source": "search",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-14T19:32",
+      "viewedAt": "D-13T22:18",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-10T07:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-12T16:17"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-13T23:47"
+        }
+      ]
+    },
+    {
+      "id": 30052,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2108,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Programista .NET. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-11T11:01",
+      "viewedAt": "D-10T07:14",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-8T08:13"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-9T09:53"
+        }
+      ]
+    },
+    {
+      "id": 30053,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2095,
+      "source": "search",
+      "stage": "interview",
+      "rating": 3,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-7T11:49",
+      "viewedAt": "D-5T02:27",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-3T06:07"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-5T22:43"
+        }
+      ]
+    },
+    {
+      "id": 30054,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2014,
+      "source": "search",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-11T19:07",
+      "viewedAt": "D-9T18:02",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-7T07:29"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-7T11:45"
+        }
+      ]
+    },
+    {
+      "id": 30055,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2124,
+      "source": "list",
+      "stage": "offer",
+      "rating": 5,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-7T08:06",
+      "viewedAt": "D-6T02:05",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-5T12:01"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-5T21:17"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-6T23:38"
+        }
+      ]
+    },
+    {
+      "id": 30056,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2013,
+      "source": "direct",
+      "stage": "interview",
+      "rating": 5,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-11T10:10",
+      "viewedAt": "D-10T19:14",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-8T17:09"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-9T21:28"
+        }
+      ]
+    },
+    {
+      "id": 30057,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2058,
+      "source": "list",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-4T09:41",
+      "viewedAt": "D-3T01:08",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-3T17:05"
+        }
+      ]
+    },
+    {
+      "id": 30058,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2138,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Programista .NET. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-18T10:48",
+      "viewedAt": "D-16T22:46",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-13T02:20"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-14T04:01"
+        }
+      ]
+    },
+    {
+      "id": 30059,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2115,
+      "source": "direct",
+      "stage": "in_review",
+      "rating": 4,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-18T15:49",
+      "viewedAt": "D-16T05:05",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-15T22:53"
+        }
+      ]
+    },
+    {
+      "id": 30060,
+      "offerId": 101,
+      "employerId": 1,
+      "candidateId": 2134,
+      "source": "direct",
+      "stage": "interview",
+      "rating": 5,
+      "coverLetter": "Aplikuję na stanowisko Programista .NET. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-6T11:55",
+      "viewedAt": "D-3T07:46",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-1T11:25"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-2T14:26"
+        }
+      ]
+    },
+    {
+      "id": 30101,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2001,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Kurier. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-6T08:29",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30102,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2107,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Kurier. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-6T21:57",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30103,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2087,
+      "source": "search",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Kurier. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-6T11:02",
+      "viewedAt": "D-6T19:01",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 22,
+          "changedAt": "D-3T04:23"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 21,
+          "changedAt": "D-4T09:59"
+        }
+      ]
+    },
+    {
+      "id": 30104,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2088,
+      "source": "direct",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Kurier. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-14T17:53",
+      "viewedAt": "D-13T04:53",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 22,
+          "changedAt": "D-13T08:42"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 21,
+          "changedAt": "D-13T13:31"
+        }
+      ]
+    },
+    {
+      "id": 30105,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2017,
+      "source": "list",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Kurier. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-3T07:13",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 21,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30106,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2024,
+      "source": "search",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-15T14:50",
+      "viewedAt": "D-13T22:32",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 21,
+          "changedAt": "D-10T02:18"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 22,
+          "changedAt": "D-11T02:59"
+        }
+      ]
+    },
+    {
+      "id": 30107,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2056,
+      "source": "search",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-11T13:31",
+      "viewedAt": "D-10T17:17",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 22,
+          "changedAt": "D-8T07:35"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 22,
+          "changedAt": "D-9T14:31"
+        }
+      ]
+    },
+    {
+      "id": 30108,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2111,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-3T09:37",
+      "viewedAt": "D-1T12:34",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 21,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 22,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30109,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2148,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-13T18:21",
+      "viewedAt": "D-10T05:57",
+      "stageHistory": []
+    },
+    {
+      "id": 30110,
+      "offerId": 108,
+      "employerId": 2,
+      "candidateId": 2082,
+      "source": "search",
+      "stage": "interview",
+      "rating": 2,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-4T09:24",
+      "viewedAt": "D-2T16:18",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 21,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 21,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30201,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2004,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-39T08:41",
+      "viewedAt": "D-38T08:20",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-36T02:51"
+        }
+      ]
+    },
+    {
+      "id": 30202,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2031,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-49T14:51",
+      "viewedAt": "D-47T03:52",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-47T23:44"
+        }
+      ]
+    },
+    {
+      "id": 30203,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2076,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-36T13:55",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30204,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2048,
+      "source": "search",
+      "stage": "hired",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Księgowa / Księgowy. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-59T16:29",
+      "viewedAt": "D-56T09:50",
+      "stageHistory": [
+        {
+          "fromStage": "offer",
+          "toStage": "hired",
+          "changedByUserId": 12,
+          "changedAt": "D-51T06:43"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-53T09:49"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-55T12:11"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-55T18:11"
+        }
+      ]
+    },
+    {
+      "id": 30205,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2082,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-43T11:34",
+      "viewedAt": "D-42T14:16",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-40T12:13"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-41T17:04"
+        }
+      ]
+    },
+    {
+      "id": 30206,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2147,
+      "source": "search",
+      "stage": "offer",
+      "rating": 3,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-58T16:22",
+      "viewedAt": "D-55T04:14",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-53T11:31"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-55T04:47"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-55T15:44"
+        }
+      ]
+    },
+    {
+      "id": 30207,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2009,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-32T17:04",
+      "viewedAt": "D-30T15:36",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-27T14:47"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-29T20:55"
+        }
+      ]
+    },
+    {
+      "id": 30208,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2056,
+      "source": "list",
+      "stage": "interview",
+      "rating": 3,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Księgowa / Księgowy. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-54T20:59",
+      "viewedAt": "D-51T20:29",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-48T13:29"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-49T17:07"
+        }
+      ]
+    },
+    {
+      "id": 30209,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2037,
+      "source": "search",
+      "stage": "in_review",
+      "rating": 5,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-35T21:57",
+      "viewedAt": "D-32T16:53",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-30T06:29"
+        }
+      ]
+    },
+    {
+      "id": 30210,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2127,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-48T20:21",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30211,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2059,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-54T21:42",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30212,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2012,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-49T14:15",
+      "viewedAt": "D-49T21:18",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-45T00:34"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-47T11:05"
+        }
+      ]
+    },
+    {
+      "id": 30213,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2063,
+      "source": "direct",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-41T22:47",
+      "viewedAt": "D-38T02:14",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-36T01:16"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-37T19:18"
+        }
+      ]
+    },
+    {
+      "id": 30214,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2078,
+      "source": "list",
+      "stage": "offer",
+      "rating": 3,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Księgowa / Księgowy. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-60T19:54",
+      "viewedAt": "D-58T13:38",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-54T18:33"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-56T21:46"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-57T07:51"
+        }
+      ]
+    },
+    {
+      "id": 30215,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2095,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-34T13:49",
+      "viewedAt": "D-33T15:18",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-31T19:33"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-32T11:27"
+        }
+      ]
+    },
+    {
+      "id": 30216,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2119,
+      "source": "direct",
+      "stage": "hired",
+      "rating": 2,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Księgowa / Księgowy. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-56T14:06",
+      "viewedAt": "D-54T12:16",
+      "stageHistory": [
+        {
+          "fromStage": "offer",
+          "toStage": "hired",
+          "changedByUserId": 11,
+          "changedAt": "D-51T02:00"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-52T05:11"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-53T16:02"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-54T22:26"
+        }
+      ]
+    },
+    {
+      "id": 30217,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2088,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-56T12:28",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30218,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2066,
+      "source": "search",
+      "stage": "hired",
+      "rating": 3,
+      "coverLetter": "",
+      "submittedAt": "D-40T14:33",
+      "viewedAt": "D-38T10:33",
+      "stageHistory": [
+        {
+          "fromStage": "offer",
+          "toStage": "hired",
+          "changedByUserId": 11,
+          "changedAt": "D-35T12:32"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-36T18:03"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-37T05:00"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-37T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30219,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2055,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-38T14:35",
+      "viewedAt": "D-35T13:29",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-34T02:55"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-34T14:36"
+        }
+      ]
+    },
+    {
+      "id": 30220,
+      "offerId": 105,
+      "employerId": 1,
+      "candidateId": 2027,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Księgowa / Księgowy. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-58T08:41",
+      "viewedAt": "D-56T10:40",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-54T23:58"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-55T14:51"
+        }
+      ]
+    },
+    {
+      "id": 30301,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2008,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Analityk biznesowy IT. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-70T08:36",
+      "viewedAt": "D-69T20:39",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-68T06:59"
+        }
+      ]
+    },
+    {
+      "id": 30302,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2119,
+      "source": "direct",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Analityk biznesowy IT. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-61T08:36",
+      "viewedAt": "D-59T12:50",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-57T05:19"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-58T09:39"
+        }
+      ]
+    },
+    {
+      "id": 30303,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2029,
+      "source": "direct",
+      "stage": "offer",
+      "rating": 5,
+      "coverLetter": "",
+      "submittedAt": "D-61T10:43",
+      "viewedAt": "D-61T14:43",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-59T13:26"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-61T18:17"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-61T20:13"
+        }
+      ]
+    },
+    {
+      "id": 30304,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2019,
+      "source": "direct",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Analityk biznesowy IT. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-52T13:05",
+      "viewedAt": "D-51T07:15",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-50T03:12"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-51T21:23"
+        }
+      ]
+    },
+    {
+      "id": 30305,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2125,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-52T09:47",
+      "viewedAt": "D-50T06:21",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-47T00:28"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-49T04:59"
+        }
+      ]
+    },
+    {
+      "id": 30306,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2047,
+      "source": "direct",
+      "stage": "in_review",
+      "rating": 4,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-49T15:59",
+      "viewedAt": "D-48T19:04",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-47T16:37"
+        }
+      ]
+    },
+    {
+      "id": 30307,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2109,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Analityk biznesowy IT. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-56T18:35",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30308,
+      "offerId": 104,
+      "employerId": 1,
+      "candidateId": 2081,
+      "source": "list",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Analityk biznesowy IT. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-52T13:52",
+      "viewedAt": "D-51T12:38",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-50T01:32"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-50T21:32"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-51T23:33"
+        }
+      ]
+    },
+    {
+      "id": 30401,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2015,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-15T12:54",
+      "viewedAt": "D-14T01:26",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-14T11:14"
+        }
+      ]
+    },
+    {
+      "id": 30402,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2145,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-15T16:02",
+      "viewedAt": "D-14T21:00",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-13T08:52"
+        }
+      ]
+    },
+    {
+      "id": 30403,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2050,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Tester oprogramowania. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-37T07:58",
+      "viewedAt": "D-36T05:02",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-35T07:36"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-35T13:35"
+        }
+      ]
+    },
+    {
+      "id": 30404,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2066,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Tester oprogramowania. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-23T09:49",
+      "viewedAt": "D-21T12:18",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-19T07:33"
+        }
+      ]
+    },
+    {
+      "id": 30405,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2109,
+      "source": "list",
+      "stage": "offer",
+      "rating": 4,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Tester oprogramowania. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-29T10:57",
+      "viewedAt": "D-29T19:23",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-25T00:55"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-25T09:15"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-27T18:39"
+        }
+      ]
+    },
+    {
+      "id": 30406,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2034,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Tester oprogramowania. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-39T15:39",
+      "viewedAt": "D-37T08:33",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-36T05:38"
+        }
+      ]
+    },
+    {
+      "id": 30407,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2107,
+      "source": "search",
+      "stage": "offer",
+      "rating": 2,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Tester oprogramowania. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-39T07:19",
+      "viewedAt": "D-36T01:21",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D-33T21:46"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-34T03:46"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-36T07:14"
+        }
+      ]
+    },
+    {
+      "id": 30408,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2104,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Aplikuję na stanowisko Tester oprogramowania. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-20T19:09",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30409,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2141,
+      "source": "direct",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-26T18:55",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30410,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2046,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Tester oprogramowania. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-30T12:41",
+      "viewedAt": "D-28T12:20",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-28T20:34"
+        }
+      ]
+    },
+    {
+      "id": 30411,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2042,
+      "source": "search",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Tester oprogramowania. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-35T13:55",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30412,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2077,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 5,
+      "coverLetter": "Aplikuję na stanowisko Tester oprogramowania. Szukam stabilnej pracy blisko domu i rozwoju w nowej branży.",
+      "submittedAt": "D-20T09:01",
+      "viewedAt": "D-19T01:24",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-18T17:08"
+        }
+      ]
+    },
+    {
+      "id": 30413,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2028,
+      "source": "list",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-22T07:58",
+      "viewedAt": "D-22T13:49",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D-20T19:29"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-21T12:06"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-22T15:46"
+        }
+      ]
+    },
+    {
+      "id": 30414,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2132,
+      "source": "direct",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Tester oprogramowania. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-11T14:58",
+      "viewedAt": "D-9T16:45",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-7T04:53"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-9T21:32"
+        }
+      ]
+    },
+    {
+      "id": 30415,
+      "offerId": 103,
+      "employerId": 1,
+      "candidateId": 2019,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-16T07:08",
+      "viewedAt": "D-14T16:35",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-11T06:08"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-12T07:49"
+        }
+      ]
+    },
+    {
+      "id": 30501,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2030,
+      "source": "search",
+      "stage": "interview",
+      "rating": 3,
+      "coverLetter": "",
+      "submittedAt": "D-2T13:10",
+      "viewedAt": "D-1T13:31",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30502,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2099,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-1T12:42",
+      "viewedAt": "D-1T15:07",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        }
+      ]
+    },
+    {
+      "id": 30503,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2126,
+      "source": "list",
+      "stage": "offer",
+      "rating": 3,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-1T22:38",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D+0T00:01"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30504,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2045,
+      "source": "list",
+      "stage": "interview",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-2T14:13",
+      "viewedAt": "D-2T18:17",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30505,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2062,
+      "source": "search",
+      "stage": "in_review",
+      "rating": 4,
+      "coverLetter": "",
+      "submittedAt": "D-3T20:52",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30506,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2103,
+      "source": "search",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Specjalista ds. marketingu internetowego. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-3T22:50",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30507,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2094,
+      "source": "direct",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Specjalista ds. marketingu internetowego. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-3T08:55",
+      "viewedAt": null,
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D-2T10:18"
+        }
+      ]
+    },
+    {
+      "id": 30508,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2048,
+      "source": "list",
+      "stage": "interview",
+      "rating": 4,
+      "coverLetter": "",
+      "submittedAt": "D-2T18:30",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 12,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30509,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2098,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-2T17:01",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30510,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2025,
+      "source": "list",
+      "stage": "in_review",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-1T08:26",
+      "viewedAt": "D-1T16:12",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        }
+      ]
+    },
+    {
+      "id": 30511,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2114,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Dzień dobry, chętnie dołączę do Państwa zespołu na stanowisku Specjalista ds. marketingu internetowego. Mam doświadczenie, które opisałam w profilu, i mogę zacząć od przyszłego miesiąca.",
+      "submittedAt": "D-2T15:35",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "rejected",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30512,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2141,
+      "source": "list",
+      "stage": "in_review",
+      "rating": 2,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Specjalista ds. marketingu internetowego. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-1T16:58",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30513,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2075,
+      "source": "search",
+      "stage": "offer",
+      "rating": 3,
+      "coverLetter": "",
+      "submittedAt": "D-1T07:51",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 12,
+          "changedAt": "D+0T00:01"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 12,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30514,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2085,
+      "source": "list",
+      "stage": "new",
+      "rating": null,
+      "coverLetter": "",
+      "submittedAt": "D-2T13:15",
+      "viewedAt": null,
+      "stageHistory": []
+    },
+    {
+      "id": 30515,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2041,
+      "source": "list",
+      "stage": "offer",
+      "rating": null,
+      "coverLetter": "Dzień dobry, przesyłam zgłoszenie. Jestem dostępny od zaraz.",
+      "submittedAt": "D-3T11:54",
+      "viewedAt": "D-2T09:29",
+      "stageHistory": [
+        {
+          "fromStage": "interview",
+          "toStage": "offer",
+          "changedByUserId": 11,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:58"
+        },
+        {
+          "fromStage": "in_review",
+          "toStage": "interview",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    },
+    {
+      "id": 30516,
+      "offerId": 107,
+      "employerId": 1,
+      "candidateId": 2077,
+      "source": "list",
+      "stage": "rejected",
+      "rating": null,
+      "coverLetter": "Zainteresowało mnie ogłoszenie na stanowisko Specjalista ds. marketingu internetowego. W poprzedniej pracy odpowiadałem za podobny zakres obowiązków. Proszę o kontakt.",
+      "submittedAt": "D-1T07:38",
+      "viewedAt": "D-1T23:58",
+      "stageHistory": [
+        {
+          "fromStage": "in_review",
+          "toStage": "rejected",
+          "changedByUserId": 11,
+          "changedAt": "D+0T00:00"
+        },
+        {
+          "fromStage": "new",
+          "toStage": "in_review",
+          "changedByUserId": 11,
+          "changedAt": "D-1T23:59"
+        }
+      ]
+    }
+  ]
+}
