@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { createHttpClient } from "./http";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { createHttpClient, setServiceFetch } from "./http";
 import { ApiError } from "./problem";
 
 const server = setupServer();
@@ -70,5 +70,20 @@ describe("createHttpClient", () => {
     server.use(http.get("http://service.test/health", () => new HttpResponse("Bad gateway", { status: 502 })));
 
     await expect(client.get("/health")).rejects.toMatchObject({ status: 502, problem: null });
+  });
+
+  it("uses the fetch registered for services, unless one is passed explicitly", async () => {
+    const registered = vi.fn(async () => Response.json({ from: "registered" }));
+    const explicit = vi.fn(async () => Response.json({ from: "explicit" }));
+    setServiceFetch(registered);
+    try {
+      await expect(client.get("/anything")).resolves.toEqual({ from: "registered" });
+      await expect(createHttpClient({ baseUrl: "http://service.test", fetch: explicit }).get("/anything")).resolves.toEqual({
+        from: "explicit",
+      });
+    } finally {
+      setServiceFetch(undefined);
+    }
+    expect(registered).toHaveBeenCalledOnce();
   });
 });

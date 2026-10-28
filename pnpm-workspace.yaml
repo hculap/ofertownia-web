@@ -4,3 +4,6 @@ packages:
 
 allowBuilds:
   msw: false
+
+# Skrypty z ustawianiem zmiennych (`API_MOCKS=1 next dev`) działają też w PowerShell i cmd.
+shellEmulator: true

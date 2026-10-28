@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./mocks": "./src/mocks/index.ts"
+    "./mocks": "./src/mocks/index.ts",
+    "./mocks/node": "./src/mocks/node.ts"
   },
   "scripts": {
     "generate": "node scripts/generate.mjs",

@@ -17,3 +17,21 @@ pnpm install
 pnpm test        # testy wszystkich aplikacji i pakietów
 pnpm build       # build produkcyjny aplikacji
 ```
+
+## Panel pracodawcy bez usług (tryb mocków)
+
+Panel da się uruchomić bez żadnej usługi backendowej:
+
+```bash
+pnpm --filter @ofertownia/employer dev:mocks
+```
+
+Skrypt ustawia `API_MOCKS=1`. Wtedy `apps/employer/instrumentation.ts` uruchamia w procesie serwera Next.js
+serwer MSW z handlerami z `@ofertownia/api-client/mocks`. Strony i route handlery działają tak samo jak
+z prawdziwymi usługami, tylko odpowiedzi przychodzą z danych przykładowych w
+`packages/api-client/src/mocks/data/`: pracodawcy 1 i 2, ogłoszenia 101–108 i aplikacje na nie.
+Kandydaci mają w tych danych etykiety („Kandydat 2001”), a osoby z firm „Użytkownik 11” itd.
+
+Czasy w danych są zapisane względem dnia D (np. `D-18T10:15`) i liczone od dzisiejszej daty, więc
+statusy ogłoszeń zgadzają się z kalendarzem. Zmiany zrobione w panelu (nowe ogłoszenie, zmiana etapu,
+ocena) są trzymane w pamięci do restartu serwera.

@@ -13,6 +13,24 @@ export interface ClientOptions {
 
 const DEFAULT_TIMEOUT_MS = 5_000;
 
+/**
+ * Funkcja `fetch` dla wszystkich klientów, zapisana w `globalThis`. Używa jej tryb mocków: serwer MSW
+ * startuje w `instrumentation.ts`, który Next.js buduje jako osobny moduł, a `next dev` po przeładowaniu
+ * kodu przywraca swój `globalThis.fetch`. Symbol z `Symbol.for` jest wspólny dla wszystkich modułów procesu.
+ */
+const SERVICE_FETCH = Symbol.for("ofertownia.api-client.fetch");
+
+type GlobalWithServiceFetch = typeof globalThis & { [SERVICE_FETCH]?: typeof fetch };
+
+/** Ustawia `fetch` używany przez klientów usług; `undefined` przywraca `globalThis.fetch`. */
+export function setServiceFetch(fetchFn: typeof fetch | undefined): void {
+  (globalThis as GlobalWithServiceFetch)[SERVICE_FETCH] = fetchFn;
+}
+
+function serviceFetch(): typeof fetch {
+  return (globalThis as GlobalWithServiceFetch)[SERVICE_FETCH] ?? globalThis.fetch;
+}
+
 function toQueryString(query: Query | undefined): string {
   if (!query) return "";
   const params = new URLSearchParams();
@@ -29,7 +47,7 @@ export function createHttpClient({ baseUrl, headers = {}, fetch: fetchFn, timeou
   const base = baseUrl.replace(/\/+$/, "");
 
   async function request<T>(method: string, path: string, query?: Query, body?: unknown): Promise<T> {
-    const doFetch = fetchFn ?? globalThis.fetch;
+    const doFetch = fetchFn ?? serviceFetch();
     const response = await doFetch(`${base}${path}${toQueryString(query)}`, {
       method,
       headers: {
