@@ -1,0 +1,303 @@
+{
+  "101": {
+    "employerId": 1,
+    "applications": 60,
+    "candidates": 59,
+    "toReview": 12,
+    "applicationsBySource": {
+      "list": 25,
+      "search": 20,
+      "direct": 15
+    },
+    "formViews": {
+      "total": 300,
+      "bySource": {
+        "list": 140,
+        "search": 100,
+        "direct": 60
+      }
+    },
+    "offerViewsDaily": {
+      "D-18": 248,
+      "D-17": 257,
+      "D-16": 218,
+      "D-15": 200,
+      "D-14": 174,
+      "D-13": 167,
+      "D-10": 199,
+      "D-9": 150,
+      "D-8": 142,
+      "D-7": 146,
+      "D-5": 132,
+      "D-4": 111,
+      "D-3": 164,
+      "D-2": 99,
+      "D-1": 93
+    }
+  },
+  "102": {
+    "employerId": 1,
+    "applications": 0,
+    "candidates": 0,
+    "toReview": 0,
+    "applicationsBySource": {
+      "list": 0,
+      "search": 0,
+      "direct": 0
+    },
+    "formViews": {
+      "total": 5,
+      "bySource": {
+        "list": 3,
+        "search": 1,
+        "direct": 1
+      }
+    },
+    "offerViewsDaily": {
+      "D-4": 14,
+      "D-3": 9,
+      "D-2": 8,
+      "D-1": 9
+    }
+  },
+  "103": {
+    "employerId": 1,
+    "applications": 15,
+    "candidates": 15,
+    "toReview": 3,
+    "applicationsBySource": {
+      "list": 9,
+      "search": 4,
+      "direct": 2
+    },
+    "formViews": {
+      "total": 76,
+      "bySource": {
+        "list": 41,
+        "search": 26,
+        "direct": 9
+      }
+    },
+    "offerViewsDaily": {
+      "D-40": 42,
+      "D-39": 40,
+      "D-38": 32,
+      "D-37": 32,
+      "D-36": 26,
+      "D-35": 35,
+      "D-34": 29,
+      "D-33": 28,
+      "D-32": 29,
+      "D-31": 22,
+      "D-30": 29,
+      "D-29": 29,
+      "D-28": 25,
+      "D-27": 22,
+      "D-26": 20,
+      "D-25": 25,
+      "D-24": 21,
+      "D-23": 14,
+      "D-22": 20,
+      "D-21": 13,
+      "D-20": 20,
+      "D-19": 15,
+      "D-18": 13,
+      "D-17": 14,
+      "D-16": 13,
+      "D-15": 15,
+      "D-14": 12,
+      "D-13": 12,
+      "D-12": 9,
+      "D-11": 14,
+      "D-10": 10,
+      "D-9": 1,
+      "D-7": 1,
+      "D-4": 1,
+      "D-2": 1
+    }
+  },
+  "104": {
+    "employerId": 1,
+    "applications": 8,
+    "candidates": 8,
+    "toReview": 1,
+    "applicationsBySource": {
+      "list": 2,
+      "search": 2,
+      "direct": 4
+    },
+    "formViews": {
+      "total": 43,
+      "bySource": {
+        "list": 10,
+        "search": 12,
+        "direct": 21
+      }
+    },
+    "offerViewsDaily": {
+      "D-75": 60,
+      "D-74": 60,
+      "D-73": 62,
+      "D-72": 83,
+      "D-71": 75,
+      "D-70": 71,
+      "D-69": 47,
+      "D-68": 67,
+      "D-67": 72,
+      "D-66": 42,
+      "D-65": 50,
+      "D-64": 40,
+      "D-63": 68,
+      "D-62": 43,
+      "D-61": 51,
+      "D-60": 51,
+      "D-59": 51,
+      "D-58": 44,
+      "D-57": 39,
+      "D-56": 32,
+      "D-55": 45,
+      "D-54": 31,
+      "D-53": 26,
+      "D-52": 32,
+      "D-51": 31,
+      "D-50": 30,
+      "D-49": 21,
+      "D-48": 26,
+      "D-47": 34,
+      "D-46": 20,
+      "D-45": 26
+    }
+  },
+  "105": {
+    "employerId": 1,
+    "applications": 20,
+    "candidates": 20,
+    "toReview": 4,
+    "applicationsBySource": {
+      "list": 9,
+      "search": 7,
+      "direct": 4
+    },
+    "formViews": {
+      "total": 80,
+      "bySource": {
+        "list": 29,
+        "search": 35,
+        "direct": 16
+      }
+    },
+    "offerViewsDaily": {
+      "D-60": 57,
+      "D-59": 49,
+      "D-58": 66,
+      "D-57": 44,
+      "D-56": 61,
+      "D-55": 58,
+      "D-54": 34,
+      "D-53": 33,
+      "D-52": 45,
+      "D-51": 49,
+      "D-50": 33,
+      "D-49": 33,
+      "D-48": 27,
+      "D-47": 36,
+      "D-46": 30,
+      "D-45": 24,
+      "D-44": 27,
+      "D-43": 34,
+      "D-42": 29,
+      "D-41": 18,
+      "D-40": 17,
+      "D-39": 19,
+      "D-38": 15,
+      "D-37": 19,
+      "D-36": 21,
+      "D-35": 19,
+      "D-34": 17,
+      "D-33": 17,
+      "D-32": 16,
+      "D-31": 21,
+      "D-30": 16
+    }
+  },
+  "106": {
+    "employerId": 1,
+    "applications": 0,
+    "candidates": 0,
+    "toReview": 0,
+    "applicationsBySource": {
+      "list": 0,
+      "search": 0,
+      "direct": 0
+    },
+    "formViews": {
+      "total": 0,
+      "bySource": {
+        "list": 0,
+        "search": 0,
+        "direct": 0
+      }
+    },
+    "offerViewsDaily": {}
+  },
+  "107": {
+    "employerId": 1,
+    "applications": 16,
+    "candidates": 16,
+    "toReview": 1,
+    "applicationsBySource": {
+      "list": 11,
+      "search": 4,
+      "direct": 1
+    },
+    "formViews": {
+      "total": 71,
+      "bySource": {
+        "list": 36,
+        "search": 26,
+        "direct": 9
+      }
+    },
+    "offerViewsDaily": {
+      "D-3": 36,
+      "D-2": 40,
+      "D-1": 35
+    }
+  },
+  "108": {
+    "employerId": 2,
+    "applications": 10,
+    "candidates": 10,
+    "toReview": 2,
+    "applicationsBySource": {
+      "list": 4,
+      "search": 5,
+      "direct": 1
+    },
+    "formViews": {
+      "total": 58,
+      "bySource": {
+        "list": 24,
+        "search": 24,
+        "direct": 10
+      }
+    },
+    "offerViewsDaily": {
+      "D-15": 32,
+      "D-14": 25,
+      "D-13": 36,
+      "D-12": 27,
+      "D-11": 21,
+      "D-10": 25,
+      "D-9": 25,
+      "D-8": 20,
+      "D-7": 20,
+      "D-6": 16,
+      "D-5": 21,
+      "D-4": 26,
+      "D-3": 15,
+      "D-2": 22,
+      "D-1": 22
+    }
+  }
+}

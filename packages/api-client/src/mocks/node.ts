@@ -1,7 +1,7 @@
 import { type SetupServer, setupServer } from "msw/node";
 import { serviceUrl } from "../config";
 import { setServiceFetch } from "../http";
-import { createEmployerHandlers } from "./employer-handlers";
+import { createMockHandlers } from "./index";
 import { createMockStore } from "./store";
 
 const MOCK_SERVER = Symbol.for("ofertownia.api-client.mock-server");
@@ -20,7 +20,7 @@ export function startMockServer(): SetupServer {
 
   const store = createMockStore();
   const server = setupServer(
-    ...createEmployerHandlers(store, { offers: serviceUrl("offers"), applications: serviceUrl("applications") }),
+    ...createMockHandlers(store, { offers: serviceUrl("offers"), applications: serviceUrl("applications") }),
   );
   server.listen({ onUnhandledRequest: "bypass" });
   setServiceFetch(globalThis.fetch);
