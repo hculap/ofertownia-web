@@ -35,3 +35,17 @@ Kandydaci mają w tych danych etykiety („Kandydat 2001”), a osoby z firm „
 Czasy w danych są zapisane względem dnia D (np. `D-18T10:15`) i liczone od dzisiejszej daty, więc
 statusy ogłoszeń zgadzają się z kalendarzem. Zmiany zrobione w panelu (nowe ogłoszenie, zmiana etapu,
 ocena) są trzymane w pamięci do restartu serwera.
+
+## Obrazy Docker
+
+Każda aplikacja ma własny `Dockerfile`; kontekstem budowania jest katalog główny repozytorium.
+`turbo prune` wybiera tylko pakiety potrzebne danej aplikacji, a obraz zawiera build `standalone`
+Next.js uruchamiany jako użytkownik `node`.
+
+```bash
+docker build -f apps/candidate/Dockerfile -t ofertownia-candidate-web:local .
+docker build -f apps/employer/Dockerfile -t ofertownia-employer-web:local .
+```
+
+Kontener słucha na porcie 3000 (kandydat) albo 3001 (panel pracodawcy). Adresy usług podaj w zmiennych
+`OFFERS_API_URL`, `APPLICATIONS_API_URL` i `CANDIDATES_API_URL`.
