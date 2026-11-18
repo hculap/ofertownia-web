@@ -26,7 +26,7 @@ describe("OfferForm", () => {
     const action = async (): Promise<OfferFormState> => ({
       status: "error",
       message: "Popraw zaznaczone pola.",
-      fieldErrors: { salaryMax: ["Kwota „do” nie może być mniejsza niż kwota „od”."] },
+      fieldErrors: { salaryMax: ["Wynagrodzenie maksymalne nie może być niższe niż minimalne."] },
       values: { ...values, salaryMax: "5000" },
     });
     render(<OfferForm initialValues={values} action={action} submitLabel="Zapisz zmiany" cancelHref="/" />);
@@ -35,7 +35,7 @@ describe("OfferForm", () => {
 
     const salaryMax = await screen.findByRole("textbox", { name: "Do" });
     expect(salaryMax).toBeInvalid();
-    expect(salaryMax).toHaveAccessibleDescription("Kwota „do” nie może być mniejsza niż kwota „od”.");
+    expect(salaryMax).toHaveAccessibleDescription("Wynagrodzenie maksymalne nie może być niższe niż minimalne.");
     expect(screen.getByRole("alert")).toHaveTextContent("Popraw zaznaczone pola.");
   });
 });

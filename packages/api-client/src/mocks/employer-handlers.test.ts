@@ -103,8 +103,8 @@ describe("employer mocks: offers", () => {
     } catch (error) {
       expect(isApiError(error, 400) && error.fieldErrors).toEqual({
         title: ["Tytuł musi mieć od 5 do 120 znaków."],
-        description: ["Opis musi mieć od 1 do 5000 znaków."],
-        salaryMax: ["Kwota „do” nie może być mniejsza niż kwota „od”."],
+        description: ["Opis jest wymagany."],
+        salaryMax: ["Wynagrodzenie maksymalne nie może być niższe niż minimalne."],
       });
     }
   });

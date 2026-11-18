@@ -78,13 +78,13 @@ describe("updateOffer", () => {
   it("explains why an offer cannot be changed", async () => {
     server.use(
       http.put(`${OFFERS}/employer/offers/103`, () =>
-        problem(409, { title: "Konflikt", detail: "Ogłoszenie w tym statusie nie może być zmieniane." }),
+        problem(409, { title: "Konflikt", detail: "Ogłoszenie w tym statusie nie może być edytowane." }),
       ),
     );
 
     const state = await updateOffer(103, { status: "idle" }, offerForm());
 
-    expect(state.message).toBe("Ogłoszenie w tym statusie nie może być zmieniane.");
+    expect(state.message).toBe("Ogłoszenie w tym statusie nie może być edytowane.");
   });
 
   it("returns to the offer after saving", async () => {

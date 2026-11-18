@@ -54,14 +54,14 @@ describe("OfferActions", () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
     server.use(
       http.post("*/api/offers/:id/archive", () =>
-        HttpResponse.json({ title: "Konflikt", status: 409, detail: "Ogłoszenie jest już zarchiwizowane." }, { status: 409 }),
+        HttpResponse.json({ title: "Konflikt", status: 409, detail: "Ogłoszenie w tym statusie nie może zostać zarchiwizowane." }, { status: 409 }),
       ),
     );
     render(<OfferActions offer={{ id: 101, title: "Programista .NET", status: "published" }} />);
 
     await userEvent.setup().click(screen.getByRole("button", { name: /Archiwizuj/ }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Ogłoszenie jest już zarchiwizowane.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Ogłoszenie w tym statusie nie może zostać zarchiwizowane.");
     expect(refresh).not.toHaveBeenCalled();
   });
 

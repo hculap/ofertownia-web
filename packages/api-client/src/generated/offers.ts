@@ -1,5 +1,25 @@
 // Źródło: contracts/consumed/offers/openapi.yaml. Zmiany przez `pnpm --filter @ofertownia/api-client generate`.
 export interface paths {
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stan usługi
+         * @description 200, gdy baza danych odpowiada, w przeciwnym razie 503.
+         */
+        get: operations["getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/offers": {
         parameters: {
             query?: never;
@@ -9,10 +29,11 @@ export interface paths {
         };
         /**
          * Lista opublikowanych ogłoszeń
-         * @description Tylko ogłoszenia w statusie `published`, od najnowszej publikacji (`publishedAt` malejąco, potem `id`
-         *     malejąco). Bez stronicowania.
+         * @description Tylko ogłoszenia w statusie `published`, od najnowszej publikacji
+         *     (`publishedAt` malejąco, przy równych datach `id` malejąco). Bez stronicowania.
+         *     Puste parametry są ignorowane.
          */
-        get: operations["listPublishedOffers"];
+        get: operations["listOffers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -30,8 +51,9 @@ export interface paths {
         };
         /**
          * Szczegóły ogłoszenia
-         * @description Dostępne dla ogłoszeń opublikowanych i wygasłych (wygasłe są nadal osiągalne z bezpośredniego linku).
-         *     Szkic, ogłoszenie archiwalne lub nieistniejące: 404.
+         * @description Zwraca ogłoszenia opublikowane i wygasłe (wygasłe nadal otwierają się z bezpośredniego linku;
+         *     aplikacja kandydata pokazuje, że nie przyjmują już aplikacji). Szkic, ogłoszenie archiwalne
+         *     albo nieistniejące: 404.
          */
         get: operations["getOffer"];
         put?: never;
@@ -53,9 +75,41 @@ export interface paths {
         put?: never;
         /**
          * Zapis wyświetlenia ogłoszenia
-         * @description Dozwolone dla ogłoszeń opublikowanych i wygasłych.
+         * @description Zapisuje jedno wyświetlenie z czasem serwera i źródłem, z którego kandydat trafił do ogłoszenia.
+         *     Dozwolone dla ogłoszeń opublikowanych i wygasłych, dla pozostałych 404.
          */
         post: operations["recordOfferView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/employer/profile": {
+        parameters: {
+            query?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Profil zalogowanej osoby pracodawcy
+         * @description 404, gdy para identyfikatorów z nagłówków nie wskazuje istniejącej osoby tego pracodawcy.
+         */
+        get: operations["getEmployerProfile"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -65,18 +119,30 @@ export interface paths {
     "/employer/offers": {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
             path?: never;
             cookie?: never;
         };
         /**
          * Ogłoszenia pracodawcy
-         * @description Ogłoszenia pracodawcy z nagłówka, sortowane po `coalesce(publishedAt, createdAt)` malejąco.
+         * @description Ogłoszenia pracodawcy z nagłówka w dowolnym statusie albo w wybranym statusie,
+         *     posortowane po `coalesce(publishedAt, createdAt)` malejąco.
          */
         get: operations["listEmployerOffers"];
         put?: never;
         /** Nowe ogłoszenie (szkic) */
-        post: operations["createOffer"];
+        post: operations["createEmployerOffer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -86,20 +152,32 @@ export interface paths {
     "/employer/offers/{id}": {
         parameters: {
             query?: never;
-            header?: never;
-            path?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
+            path: {
+                /** @description Identyfikator ogłoszenia. */
+                id: components["parameters"]["OfferId"];
+            };
             cookie?: never;
         };
-        /**
-         * Ogłoszenie pracodawcy
-         * @description Ogłoszenie innego pracodawcy jest zgłaszane jako 404, tak jak nieistniejące.
-         */
+        /** Ogłoszenie pracodawcy z opisem */
         get: operations["getEmployerOffer"];
         /**
-         * Zmiana treści ogłoszenia
-         * @description Dozwolona dla statusów `draft` i `published`. Wygasłe i archiwalne: 409.
+         * Edycja ogłoszenia
+         * @description Zmienia treść ogłoszenia w statusie `draft` albo `published`. Daty publikacji i wygaśnięcia
+         *     się nie zmieniają. Ogłoszenie wygasłe albo archiwalne: 409.
          */
-        put: operations["updateOffer"];
+        put: operations["updateEmployerOffer"];
         post?: never;
         delete?: never;
         options?: never;
@@ -110,18 +188,32 @@ export interface paths {
     "/employer/offers/{id}/publish": {
         parameters: {
             query?: never;
-            header?: never;
-            path?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
+            path: {
+                /** @description Identyfikator ogłoszenia. */
+                id: components["parameters"]["OfferId"];
+            };
             cookie?: never;
         };
         get?: never;
         put?: never;
         /**
          * Publikacja szkicu
-         * @description Tylko ze statusu `draft`. Ustawia `publishedAt` na teraz i `expiresAt` na 30 dni później,
-         *     publikuje zdarzenie `OfferPublished`. Inny status: 409.
+         * @description Tylko ze statusu `draft` (inaczej 409). Ustawia `publishedAt` na teraz i `expiresAt` na
+         *     teraz + 30 dni, a potem publikuje zdarzenie `OfferPublished` (patrz `events.yaml`).
          */
-        post: operations["publishOffer"];
+        post: operations["publishEmployerOffer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -131,17 +223,31 @@ export interface paths {
     "/employer/offers/{id}/archive": {
         parameters: {
             query?: never;
-            header?: never;
-            path?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
+            path: {
+                /** @description Identyfikator ogłoszenia. */
+                id: components["parameters"]["OfferId"];
+            };
             cookie?: never;
         };
         get?: never;
         put?: never;
         /**
          * Archiwizacja ogłoszenia
-         * @description Ze statusu `published` lub `expired`. Szkic i ogłoszenie już archiwalne: 409.
+         * @description Ze statusu `published` albo `expired`; ustawia `archivedAt`. Szkic i ogłoszenie archiwalne dają 409.
          */
-        post: operations["archiveOffer"];
+        post: operations["archiveEmployerOffer"];
         delete?: never;
         options?: never;
         head?: never;
@@ -151,34 +257,35 @@ export interface paths {
     "/employer/offers/{id}/views/daily": {
         parameters: {
             query?: never;
-            header?: never;
-            path?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
+            path: {
+                /** @description Identyfikator ogłoszenia. */
+                id: components["parameters"]["OfferId"];
+            };
             cookie?: never;
         };
         /**
          * Dzienne wyświetlenia ogłoszenia
-         * @description Każdy dzień zakresu (także z zerem), rosnąco. `from` domyślnie to dzień publikacji (UTC),
-         *     `to` domyślnie dzisiaj (UTC). Szkic bez `from`: `from` i `to` równe `null`, pusta lista dni.
-         *     `from` późniejsze niż `to` albo zakres dłuższy niż 366 dni: 400.
+         * @description Liczba wyświetleń ogłoszenia pracodawcy z nagłówka w kolejnych dniach (daty w UTC), rosnąco.
+         *     Zwraca każdy dzień z zakresu, także dni bez wyświetleń (`views: 0`).
+         *     - `from` domyślnie: dzień publikacji (data UTC z `publishedAt`).
+         *     - `to` domyślnie: dzisiaj (UTC).
+         *     - Szkic, który nigdy nie był opublikowany, bez `from`: 200 z `from: null`, `to: null`, `days: []`.
+         *     - `from` późniejsze niż `to` albo zakres dłuższy niż 366 dni: 400 (błąd przy polu `from`).
+         *     - Ogłoszenie innego pracodawcy: 404.
          */
-        get: operations["getOfferDailyViews"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/employer/profile": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Pracodawca i osoba z nagłówków */
-        get: operations["getEmployerProfile"];
+        get: operations["getEmployerOfferDailyViews"];
         put?: never;
         post?: never;
         delete?: never;
@@ -195,8 +302,9 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Ogłoszenie dla innych usług
-         * @description Dowolny status. `acceptsApplications` jest prawdą tylko dla statusu `published`.
+         * Ogłoszenie w dowolnym statusie
+         * @description Dla innych usług (np. sprawdzenie właściciela ogłoszenia, przyjmowanie aplikacji, powiadomienia).
+         *     `acceptsApplications` jest `true` tylko dla statusu `published`.
          */
         get: operations["getInternalOffer"];
         put?: never;
@@ -214,8 +322,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Pracodawcy i ich użytkownicy */
-        get: operations["listEmployers"];
+        /**
+         * Pracodawcy i osoby pracodawców
+         * @description Lista do przełącznika użytkownika demo w panelu pracodawcy, posortowana po `id`.
+         */
+        get: operations["listInternalEmployers"];
         put?: never;
         post?: never;
         delete?: never;
@@ -228,42 +339,106 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** @enum {string} */
+        /**
+         * @description Status ogłoszenia.
+         * @enum {string}
+         */
         OfferStatus: "draft" | "published" | "expired" | "archived";
-        /** @enum {string} */
+        /**
+         * @description Kod kategorii ogłoszenia.
+         * @enum {string}
+         */
         OfferCategory: "it" | "sprzedaz" | "obsluga-klienta" | "logistyka" | "finanse" | "marketing" | "administracja";
         /**
-         * @description Skąd kandydat trafił do ogłoszenia.
+         * @description Skąd kandydat trafił do ogłoszenia (z listy, z wyszukiwania po słowie albo z bezpośredniego linku).
          * @enum {string}
          */
         ViewSource: "list" | "search" | "direct";
-        ViewInput: {
-            source: components["schemas"]["ViewSource"];
+        Health: {
+            /** @enum {string} */
+            status: "ok" | "unavailable";
+        };
+        OfferListResponse: {
+            items: components["schemas"]["OfferListItem"][];
         };
         OfferListItem: {
+            /** Format: int32 */
             id: number;
             title: string;
+            /** Format: int32 */
             employerId: number;
             employerName: string;
             city: string;
             category: components["schemas"]["OfferCategory"];
+            /** Format: int32 */
             salaryMin: number | null;
+            /** Format: int32 */
             salaryMax: number | null;
             /** Format: date-time */
             publishedAt: string;
             /** Format: date-time */
             expiresAt: string;
         };
-        OfferDetails: components["schemas"]["OfferListItem"] & {
+        OfferDetails: {
+            /** Format: int32 */
+            id: number;
+            title: string;
+            /** Format: int32 */
+            employerId: number;
+            employerName: string;
+            city: string;
+            category: components["schemas"]["OfferCategory"];
+            /** Format: int32 */
+            salaryMin: number | null;
+            /** Format: int32 */
+            salaryMax: number | null;
+            /** Format: date-time */
+            publishedAt: string;
+            /** Format: date-time */
+            expiresAt: string;
             description: string;
+            /** @description `published` albo `expired`. */
             status: components["schemas"]["OfferStatus"];
         };
-        EmployerOffer: {
+        RecordViewRequest: {
+            source: components["schemas"]["ViewSource"];
+        };
+        /**
+         * @description Treść ogłoszenia przy tworzeniu i edycji.
+         * @example {
+         *       "title": "Programista .NET",
+         *       "description": "Szukamy osoby do zespołu produktowego.",
+         *       "city": "Warszawa",
+         *       "category": "it",
+         *       "salaryMin": 9000,
+         *       "salaryMax": 12000
+         *     }
+         */
+        OfferRequest: {
+            title: string;
+            description: string;
+            city: string;
+            category: components["schemas"]["OfferCategory"];
+            /** Format: int32 */
+            salaryMin?: number | null;
+            /**
+             * Format: int32
+             * @description Nie mniejsze niż `salaryMin`.
+             */
+            salaryMax?: number | null;
+        };
+        EmployerOfferListResponse: {
+            items: components["schemas"]["EmployerOfferItem"][];
+        };
+        EmployerOfferItem: {
+            /** Format: int32 */
             id: number;
             title: string;
             city: string;
             category: components["schemas"]["OfferCategory"];
+            /** Format: int32 */
             salaryMin: number | null;
+            /** Format: int32 */
             salaryMax: number | null;
             status: components["schemas"]["OfferStatus"];
             /** Format: date-time */
@@ -275,41 +450,58 @@ export interface components {
             /** Format: date-time */
             archivedAt: string | null;
         };
-        EmployerOfferDetails: components["schemas"]["EmployerOffer"] & {
-            description: string;
-        };
-        OfferInput: {
+        EmployerOfferDetails: {
+            /** Format: int32 */
+            id: number;
             title: string;
-            description: string;
             city: string;
             category: components["schemas"]["OfferCategory"];
-            salaryMin?: number | null;
-            /** @description Nie mniejsze niż `salaryMin`. */
-            salaryMax?: number | null;
+            /** Format: int32 */
+            salaryMin: number | null;
+            /** Format: int32 */
+            salaryMax: number | null;
+            status: components["schemas"]["OfferStatus"];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            publishedAt: string | null;
+            /** Format: date-time */
+            expiresAt: string | null;
+            /** Format: date-time */
+            archivedAt: string | null;
+            description: string;
         };
-        DailyViews: {
+        DailyViewsResponse: {
+            /** Format: int32 */
             offerId: number;
             /** Format: date */
             from: string | null;
             /** Format: date */
             to: string | null;
-            days: {
-                /** Format: date */
-                date: string;
-                views: number;
-            }[];
+            days: components["schemas"]["DailyViewsDay"][];
+        };
+        DailyViewsDay: {
+            /** Format: date */
+            date: string;
+            /** Format: int32 */
+            views: number;
         };
         EmployerProfile: {
+            /** Format: int32 */
             employerId: number;
             employerName: string;
+            /** Format: int32 */
             userId: number;
             userDisplayName: string;
         };
         InternalOffer: {
+            /** Format: int32 */
             id: number;
             title: string;
+            /** Format: int32 */
             employerId: number;
             employerName: string;
+            /** Format: email */
             employerContactEmail: string;
             city: string;
             category: components["schemas"]["OfferCategory"];
@@ -318,74 +510,128 @@ export interface components {
             publishedAt: string | null;
             /** Format: date-time */
             expiresAt: string | null;
+            /** @description `true` tylko dla statusu `published`. */
             acceptsApplications: boolean;
         };
-        EmployerWithUsers: {
+        InternalEmployersResponse: {
+            items: components["schemas"]["InternalEmployer"][];
+        };
+        InternalEmployer: {
+            /** Format: int32 */
             id: number;
             name: string;
-            users: {
-                id: number;
-                displayName: string;
-            }[];
+            users: components["schemas"]["InternalEmployerUser"][];
+        };
+        InternalEmployerUser: {
+            /** Format: int32 */
+            id: number;
+            displayName: string;
         };
         /** @description Błąd w formacie RFC 9457. */
         ProblemDetails: {
-            type?: string;
-            title?: string;
-            status?: number;
+            type: string;
+            title: string;
+            /** Format: int32 */
+            status: number;
             detail?: string;
             instance?: string;
+            traceId?: string;
+        } & {
+            [key: string]: unknown;
         };
         ValidationProblemDetails: components["schemas"]["ProblemDetails"] & {
-            /** @description Komunikaty błędów według pola (nazwy pól w camelCase). */
+            /** @description Komunikaty po polsku dla pól w camelCase. */
             errors: {
                 [key: string]: string[];
             };
         };
     };
     responses: {
-        /** @description Nieprawidłowe dane. */
-        ValidationError: {
+        /** @description Nieprawidłowe dane. Komunikaty po polsku, pogrupowane po nazwie pola. */
+        ValidationProblem: {
             headers: {
                 [name: string]: unknown;
             };
             content: {
+                /**
+                 * @example {
+                 *       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+                 *       "title": "Nieprawidłowe dane",
+                 *       "status": 400,
+                 *       "errors": {
+                 *         "title": [
+                 *           "Tytuł musi mieć od 5 do 120 znaków."
+                 *         ]
+                 *       }
+                 *     }
+                 */
                 "application/problem+json": components["schemas"]["ValidationProblemDetails"];
             };
         };
-        /** @description Brak użytkownika demo. */
-        Unauthorized: {
+        /** @description Brak nagłówków użytkownika demo albo nie są liczbami. */
+        MissingDemoUser: {
             headers: {
                 [name: string]: unknown;
             };
             content: {
+                /**
+                 * @example {
+                 *       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+                 *       "title": "Brak użytkownika demo",
+                 *       "status": 401,
+                 *       "detail": "Wymagane są nagłówki X-Demo-Employer-Id i X-Demo-User-Id z identyfikatorami liczbowymi."
+                 *     }
+                 */
                 "application/problem+json": components["schemas"]["ProblemDetails"];
             };
         };
-        /** @description Nie znaleziono. */
+        /** @description Nie znaleziono (także zasób innego pracodawcy). */
         NotFound: {
             headers: {
                 [name: string]: unknown;
             };
             content: {
+                /**
+                 * @example {
+                 *       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+                 *       "title": "Nie znaleziono",
+                 *       "status": 404,
+                 *       "detail": "Nie znaleziono ogłoszenia."
+                 *     }
+                 */
                 "application/problem+json": components["schemas"]["ProblemDetails"];
             };
         };
-        /** @description Operacja niedozwolona w obecnym stanie. */
+        /** @description Operacja niedozwolona w obecnym statusie ogłoszenia. */
         Conflict: {
             headers: {
                 [name: string]: unknown;
             };
             content: {
+                /**
+                 * @example {
+                 *       "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+                 *       "title": "Konflikt",
+                 *       "status": 409,
+                 *       "detail": "Ogłoszenie w tym statusie nie może zostać opublikowane."
+                 *     }
+                 */
                 "application/problem+json": components["schemas"]["ProblemDetails"];
             };
         };
     };
     parameters: {
+        /** @description Identyfikator ogłoszenia. */
         OfferId: number;
-        /** @description Identyfikator pracodawcy demo. */
+        /**
+         * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+         * @example 1
+         */
         DemoEmployerId: number;
-        /** @description Identyfikator użytkownika pracodawcy demo. */
+        /**
+         * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+         * @example 11
+         */
         DemoUserId: number;
     };
     requestBodies: never;
@@ -394,10 +640,49 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    listPublishedOffers: {
+    getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Usługa i baza działają. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "status": "ok"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+            /** @description Baza danych nie odpowiada. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "status": "unavailable"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Health"];
+                };
+            };
+        };
+    };
+    listOffers: {
         parameters: {
             query?: {
-                /** @description Fragment tytułu lub opisu, bez rozróżniania wielkości liter. */
+                /** @description Fragment tytułu albo opisu, bez rozróżniania wielkości liter. */
                 q?: string;
                 /** @description Miasto, dokładne dopasowanie bez rozróżniania wielkości liter. */
                 city?: string;
@@ -416,12 +701,10 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        items: components["schemas"]["OfferListItem"][];
-                    };
+                    "application/json": components["schemas"]["OfferListResponse"];
                 };
             };
-            400: components["responses"]["ValidationError"];
+            400: components["responses"]["ValidationProblem"];
         };
     };
     getOffer: {
@@ -429,6 +712,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
@@ -452,13 +736,19 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ViewInput"];
+                /**
+                 * @example {
+                 *       "source": "list"
+                 *     }
+                 */
+                "application/json": components["schemas"]["RecordViewRequest"];
             };
         };
         responses: {
@@ -469,20 +759,58 @@ export interface operations {
                 };
                 content?: never;
             };
-            400: components["responses"]["ValidationError"];
+            400: components["responses"]["ValidationProblem"];
+            404: components["responses"]["NotFound"];
+        };
+    };
+    getEmployerProfile: {
+        parameters: {
+            query?: never;
+            header: {
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
+                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
+                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Profil. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployerProfile"];
+                };
+            };
+            401: components["responses"]["MissingDemoUser"];
             404: components["responses"]["NotFound"];
         };
     };
     listEmployerOffers: {
         parameters: {
             query?: {
-                /** @description Filtr statusu. Brak parametru oznacza wszystkie statusy. */
                 status?: components["schemas"]["OfferStatus"];
             };
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path?: never;
@@ -496,22 +824,26 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        items: components["schemas"]["EmployerOffer"][];
-                    };
+                    "application/json": components["schemas"]["EmployerOfferListResponse"];
                 };
             };
-            400: components["responses"]["ValidationError"];
-            401: components["responses"]["Unauthorized"];
+            400: components["responses"]["ValidationProblem"];
+            401: components["responses"]["MissingDemoUser"];
         };
     };
-    createOffer: {
+    createEmployerOffer: {
         parameters: {
             query?: never;
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path?: never;
@@ -519,33 +851,42 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OfferInput"];
+                "application/json": components["schemas"]["OfferRequest"];
             };
         };
         responses: {
-            /** @description Utworzony szkic ogłoszenia. */
+            /** @description Utworzone ogłoszenie w statusie `draft`. */
             201: {
                 headers: {
+                    /** @description Adres ogłoszenia, np. `/employer/offers/1001`. */
+                    Location?: string;
                     [name: string]: unknown;
                 };
                 content: {
                     "application/json": components["schemas"]["EmployerOfferDetails"];
                 };
             };
-            400: components["responses"]["ValidationError"];
-            401: components["responses"]["Unauthorized"];
+            400: components["responses"]["ValidationProblem"];
+            401: components["responses"]["MissingDemoUser"];
         };
     };
     getEmployerOffer: {
         parameters: {
             query?: never;
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
@@ -561,31 +902,38 @@ export interface operations {
                     "application/json": components["schemas"]["EmployerOfferDetails"];
                 };
             };
-            401: components["responses"]["Unauthorized"];
+            401: components["responses"]["MissingDemoUser"];
             404: components["responses"]["NotFound"];
         };
     };
-    updateOffer: {
+    updateEmployerOffer: {
         parameters: {
             query?: never;
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OfferInput"];
+                "application/json": components["schemas"]["OfferRequest"];
             };
         };
         responses: {
-            /** @description Zmienione ogłoszenie. */
+            /** @description Ogłoszenie po zmianie. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -594,22 +942,29 @@ export interface operations {
                     "application/json": components["schemas"]["EmployerOfferDetails"];
                 };
             };
-            400: components["responses"]["ValidationError"];
-            401: components["responses"]["Unauthorized"];
+            400: components["responses"]["ValidationProblem"];
+            401: components["responses"]["MissingDemoUser"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
         };
     };
-    publishOffer: {
+    publishEmployerOffer: {
         parameters: {
             query?: never;
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
@@ -625,21 +980,28 @@ export interface operations {
                     "application/json": components["schemas"]["EmployerOfferDetails"];
                 };
             };
-            401: components["responses"]["Unauthorized"];
+            401: components["responses"]["MissingDemoUser"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
         };
     };
-    archiveOffer: {
+    archiveEmployerOffer: {
         parameters: {
             query?: never;
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
@@ -655,24 +1017,33 @@ export interface operations {
                     "application/json": components["schemas"]["EmployerOfferDetails"];
                 };
             };
-            401: components["responses"]["Unauthorized"];
+            401: components["responses"]["MissingDemoUser"];
             404: components["responses"]["NotFound"];
             409: components["responses"]["Conflict"];
         };
     };
-    getOfferDailyViews: {
+    getEmployerOfferDailyViews: {
         parameters: {
             query?: {
+                /** @description Pierwszy dzień zakresu (`yyyy-MM-dd`). */
                 from?: string;
+                /** @description Ostatni dzień zakresu (`yyyy-MM-dd`), włącznie. */
                 to?: string;
             };
             header: {
-                /** @description Identyfikator pracodawcy demo. */
+                /**
+                 * @description Identyfikator pracodawcy (użytkownik demo, bez logowania).
+                 * @example 1
+                 */
                 "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
+                /**
+                 * @description Identyfikator osoby pracodawcy (`employerId * 10 + n`).
+                 * @example 11
+                 */
                 "X-Demo-User-Id": components["parameters"]["DemoUserId"];
             };
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
@@ -685,38 +1056,32 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DailyViews"];
+                    /**
+                     * @example {
+                     *       "offerId": 101,
+                     *       "from": "2026-11-16",
+                     *       "to": "2026-11-18",
+                     *       "days": [
+                     *         {
+                     *           "date": "2026-11-16",
+                     *           "views": 12
+                     *         },
+                     *         {
+                     *           "date": "2026-11-17",
+                     *           "views": 0
+                     *         },
+                     *         {
+                     *           "date": "2026-11-18",
+                     *           "views": 7
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["DailyViewsResponse"];
                 };
             };
-            400: components["responses"]["ValidationError"];
-            401: components["responses"]["Unauthorized"];
-            404: components["responses"]["NotFound"];
-        };
-    };
-    getEmployerProfile: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Identyfikator pracodawcy demo. */
-                "X-Demo-Employer-Id": components["parameters"]["DemoEmployerId"];
-                /** @description Identyfikator użytkownika pracodawcy demo. */
-                "X-Demo-User-Id": components["parameters"]["DemoUserId"];
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Dane pracodawcy i osoby. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerProfile"];
-                };
-            };
-            401: components["responses"]["Unauthorized"];
+            400: components["responses"]["ValidationProblem"];
+            401: components["responses"]["MissingDemoUser"];
             404: components["responses"]["NotFound"];
         };
     };
@@ -725,13 +1090,14 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
+                /** @description Identyfikator ogłoszenia. */
                 id: components["parameters"]["OfferId"];
             };
             cookie?: never;
         };
         requestBody?: never;
         responses: {
-            /** @description Ogłoszenie. */
+            /** @description Ogłoszenie z danymi pracodawcy. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -743,7 +1109,7 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
-    listEmployers: {
+    listInternalEmployers: {
         parameters: {
             query?: never;
             header?: never;
@@ -752,15 +1118,13 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Lista pracodawców. */
+            /** @description Pracodawcy z osobami. */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        items: components["schemas"]["EmployerWithUsers"][];
-                    };
+                    "application/json": components["schemas"]["InternalEmployersResponse"];
                 };
             };
         };

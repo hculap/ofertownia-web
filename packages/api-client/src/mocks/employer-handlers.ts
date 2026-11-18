@@ -48,21 +48,27 @@ function validateOffer(body: unknown): OfferValidation {
   const salaryMin = amount("salaryMin");
   const salaryMax = amount("salaryMax");
 
-  if (title.length < 5 || title.length > 120) errors.title = ["Tytuł musi mieć od 5 do 120 znaków."];
-  if (description.length < 1 || description.length > 5000) errors.description = ["Opis musi mieć od 1 do 5000 znaków."];
-  if (city.length < 1 || city.length > 60) errors.city = ["Miasto musi mieć od 1 do 60 znaków."];
-  if (!OFFER_CATEGORIES.includes(category as OfferCategory)) errors.category = ["Wybierz kategorię z listy."];
+  if (!title) errors.title = ["Tytuł jest wymagany."];
+  else if (title.length < 5 || title.length > 120) errors.title = ["Tytuł musi mieć od 5 do 120 znaków."];
+  if (!description) errors.description = ["Opis jest wymagany."];
+  else if (description.length > 5000) errors.description = ["Opis może mieć najwyżej 5000 znaków."];
+  if (!city) errors.city = ["Miasto jest wymagane."];
+  else if (city.length > 60) errors.city = ["Nazwa miasta może mieć najwyżej 60 znaków."];
+  if (category === undefined || category === null || category === "") errors.category = ["Kategoria jest wymagana."];
+  else if (!OFFER_CATEGORIES.includes(category as OfferCategory)) {
+    errors.category = [`Nieznana kategoria. Dozwolone wartości: ${OFFER_CATEGORIES.join(", ")}.`];
+  }
   for (const [key, value] of [
     ["salaryMin", salaryMin],
     ["salaryMax", salaryMax],
   ] as const) {
     if (value !== null && (!Number.isInteger(value) || (value as number) < 0)) {
-      errors[key] = ["Kwota musi być liczbą całkowitą nie mniejszą niż 0."];
+      errors[key] = ["Wynagrodzenie nie może być ujemne."];
     }
   }
   const bothAmounts = !errors.salaryMin && !errors.salaryMax && salaryMin !== null && salaryMax !== null;
   if (bothAmounts && (salaryMax as number) < (salaryMin as number)) {
-    errors.salaryMax = ["Kwota „do” nie może być mniejsza niż kwota „od”."];
+    errors.salaryMax = ["Wynagrodzenie maksymalne nie może być niższe niż minimalne."];
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
@@ -134,7 +140,7 @@ export function createEmployerHandlers(store: MockStore, urls: ServiceUrls) {
       if (!demo) return unauthorized();
       const status = new URL(request.url).searchParams.get("status");
       if (status && !OFFER_STATUSES.includes(status as OfferStatus)) {
-        return invalid({ status: ["Nieznany status ogłoszenia."] });
+        return invalid({ status: [`Nieznany status ogłoszenia. Dozwolone wartości: ${OFFER_STATUSES.join(", ")}.`] });
       }
       const items = store.offers
         .filter((offer) => offer.employerId === demo.employerId && (!status || offer.status === status))
@@ -175,7 +181,7 @@ export function createEmployerHandlers(store: MockStore, urls: ServiceUrls) {
       const offer = ownOffer(demo.employerId, params.id);
       if (!offer) return notFound("Nie znaleziono ogłoszenia.");
       if (offer.status !== "draft" && offer.status !== "published") {
-        return problem(409, "Konflikt", "Ogłoszenie w tym statusie nie może być zmieniane.");
+        return problem(409, "Konflikt", "Ogłoszenie w tym statusie nie może być edytowane.");
       }
       const result = validateOffer(await request.json().catch(() => null));
       if (!result.ok) return invalid(result.errors);
@@ -188,7 +194,7 @@ export function createEmployerHandlers(store: MockStore, urls: ServiceUrls) {
       if (!demo) return unauthorized();
       const offer = ownOffer(demo.employerId, params.id);
       if (!offer) return notFound("Nie znaleziono ogłoszenia.");
-      if (offer.status !== "draft") return problem(409, "Konflikt", "Opublikować można tylko szkic.");
+      if (offer.status !== "draft") return problem(409, "Konflikt", "Ogłoszenie w tym statusie nie może zostać opublikowane.");
       const now = new Date();
       offer.status = "published";
       offer.publishedAt = now.toISOString();
@@ -202,7 +208,7 @@ export function createEmployerHandlers(store: MockStore, urls: ServiceUrls) {
       const offer = ownOffer(demo.employerId, params.id);
       if (!offer) return notFound("Nie znaleziono ogłoszenia.");
       if (offer.status !== "published" && offer.status !== "expired") {
-        return problem(409, "Konflikt", "Zarchiwizować można tylko ogłoszenie opublikowane albo wygasłe.");
+        return problem(409, "Konflikt", "Ogłoszenie w tym statusie nie może zostać zarchiwizowane.");
       }
       offer.status = "archived";
       offer.archivedAt = new Date().toISOString();

@@ -86,14 +86,14 @@ export function createStatisticsHandlers(store: MockStore, urls: ServiceUrls) {
 
       const from = parseDate(fromParam);
       const to = parseDate(toParam);
-      const errors: Record<string, string[]> = {};
-      if (from === null) errors.from = ["Podaj datę w formacie RRRR-MM-DD."];
-      if (to === null) errors.to = ["Podaj datę w formacie RRRR-MM-DD."];
-      if (from !== null && to !== null && from > to) errors.from = ["Data początkowa nie może być późniejsza niż końcowa."];
-      if (from !== null && to !== null && (to - from) / DAY_MS + 1 > MAX_RANGE_DAYS) {
-        errors.to = [`Zakres może mieć najwyżej ${MAX_RANGE_DAYS} dni.`];
+      if (from === null || to === null) {
+        const message = ["Nieprawidłowa data. Oczekiwany format: rrrr-mm-dd."];
+        return invalid({ ...(from === null ? { from: message } : {}), ...(to === null ? { to: message } : {}) });
       }
-      if (from === null || to === null || Object.keys(errors).length > 0) return invalid(errors);
+      if (from > to) return invalid({ from: ["Data początkowa nie może być późniejsza niż data końcowa."] });
+      if ((to - from) / DAY_MS + 1 > MAX_RANGE_DAYS) {
+        return invalid({ from: [`Zakres może obejmować najwyżej ${MAX_RANGE_DAYS} dni.`] });
+      }
 
       const viewsByDate = new Map(
         Object.entries(STATS[String(offer.id)]?.offerViewsDaily ?? {}).map(([key, views]) => [seedDate(key, store.dataDay), views]),

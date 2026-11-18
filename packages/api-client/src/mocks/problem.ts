@@ -12,10 +12,9 @@ export function problem(status: number, title: string, detail?: string, errors?:
 export const notFound = (detail: string) => problem(404, "Nie znaleziono", detail);
 
 export const unauthorized = () =>
-  problem(401, "Brak użytkownika demo", "Wybierz pracodawcę i osobę (nagłówki X-Demo-Employer-Id i X-Demo-User-Id).");
+  problem(401, "Brak użytkownika demo", "Brak nagłówków X-Demo-Employer-Id i X-Demo-User-Id albo nie są liczbami.");
 
-export const invalid = (errors: Record<string, string[]>) =>
-  problem(400, "Nieprawidłowe dane", "Popraw zaznaczone pola.", errors);
+export const invalid = (errors: Record<string, string[]>) => problem(400, "Nieprawidłowe dane", undefined, errors);
 
 /** Pracodawca i osoba z nagłówków demo albo `null`, gdy ich brak lub są nieprawidłowe. */
 export function demoEmployer(request: Request): { employerId: number; userId: number } | null {
