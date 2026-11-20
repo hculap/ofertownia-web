@@ -18,7 +18,7 @@ export function RecordView({ endpoint, source }: { endpoint: string; source: str
       body: JSON.stringify({ source }),
       keepalive: true,
     }).catch(() => {
-      // Wyświetlenie to tylko statystyka: błąd zapisu nie może przeszkadzać w czytaniu strony.
+      // Zapis wyświetlenia jest pomocniczy: jego błąd nie może przeszkadzać w czytaniu strony.
     });
   }, [endpoint, source]);
 
