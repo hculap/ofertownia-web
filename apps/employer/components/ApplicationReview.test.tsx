@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -34,7 +34,7 @@ describe("ApplicationReview", () => {
     await user.selectOptions(screen.getByRole("combobox", { name: "Etap" }), "interview");
     await user.click(screen.getByRole("button", { name: "Zmień etap" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent("Zapisano etap: Rozmowa.");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Zapisano etap: Rozmowa."));
     expect(bodies).toEqual([{ stage: "interview" }]);
     expect(refresh).toHaveBeenCalledOnce();
   });
@@ -68,7 +68,7 @@ describe("ApplicationReview", () => {
     expect(screen.getByRole("group", { name: "Ocena" })).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole("button", { name: "Ocena 5 z 5" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent("Zapisano ocenę 5 z 5.");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Zapisano ocenę 5 z 5."));
     expect(ratings).toEqual([{ rating: 5 }]);
   });
 
@@ -82,7 +82,7 @@ describe("ApplicationReview", () => {
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Zmień etap" }));
 
-    expect(await screen.findByRole("status")).toHaveTextContent("Nie znaleziono aplikacji.");
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("Nie znaleziono aplikacji."));
     expect(refresh).not.toHaveBeenCalled();
   });
 });

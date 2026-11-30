@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -46,8 +46,8 @@ describe("OfferActions", () => {
 
     await userEvent.setup().click(screen.getByRole("button", { name: /Publikuj/ }));
 
+    await waitFor(() => expect(refresh).toHaveBeenCalledOnce());
     expect(calls).toEqual(["106"]);
-    expect(refresh).toHaveBeenCalledOnce();
   });
 
   it("shows the explanation when archiving is refused", async () => {

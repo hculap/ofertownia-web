@@ -33,9 +33,10 @@ describe("OfferForm", () => {
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Zapisz zmiany" }));
 
-    const salaryMax = await screen.findByRole("textbox", { name: "Do" });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Popraw zaznaczone pola.");
+    const salaryMax = screen.getByRole("textbox", { name: "Do" });
     expect(salaryMax).toBeInvalid();
     expect(salaryMax).toHaveAccessibleDescription("Wynagrodzenie maksymalne nie może być niższe niż minimalne.");
-    expect(screen.getByRole("alert")).toHaveTextContent("Popraw zaznaczone pola.");
+    expect(salaryMax).toHaveValue("5000");
   });
 });

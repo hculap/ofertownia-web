@@ -31,14 +31,14 @@ describe("ProfileForm", () => {
 
     await userEvent.setup().click(screen.getByRole("button", { name: "Zapisz zmiany" }));
 
-    const phone = await screen.findByRole("textbox", { name: "Telefon" });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Popraw zaznaczone pola.");
+    const phone = screen.getByRole("textbox", { name: "Telefon" });
     expect(phone).toBeInvalid();
     expect(phone).toHaveAccessibleDescription(/Nieprawidłowy numer telefonu/);
     expect(phone).toHaveValue("+48abc");
     expect(screen.getByRole("textbox", { name: "Umiejętności" })).toHaveAccessibleDescription(
       /Umiejętność może mieć najwyżej 40 znaków\./,
     );
-    expect(screen.getByRole("alert")).toHaveTextContent("Popraw zaznaczone pola.");
   });
 
   it("confirms a successful save", async () => {
