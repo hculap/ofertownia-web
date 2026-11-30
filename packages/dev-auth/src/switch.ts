@@ -1,6 +1,8 @@
 import { demoUserCookieHeader } from "./cookie";
 
 export interface SwitchDemoUserOptions {
+  /** Ciasteczko tej aplikacji: `DEMO_CANDIDATE_COOKIE` albo `DEMO_EMPLOYER_COOKIE`. */
+  cookie: string;
   /** Czy wartość z formularza jest poprawnym użytkownikiem demo dla tej aplikacji. */
   accept: (value: string) => boolean;
   /** Dokąd wrócić po zmianie: na stronę, z której wysłano formularz, albo na stronę główną. */
@@ -30,7 +32,10 @@ function refererPath(request: Request): string {
  * Obsługa formularza przełącznika (POST, pole `user`): zapisuje ciasteczko i przekierowuje z powrotem.
  * Do użycia w route handlerze `app/api/demo-user/route.ts`.
  */
-export async function switchDemoUser(request: Request, { accept, returnTo = "referer" }: SwitchDemoUserOptions): Promise<Response> {
+export async function switchDemoUser(
+  request: Request,
+  { cookie, accept, returnTo = "referer" }: SwitchDemoUserOptions,
+): Promise<Response> {
   const form = await request.formData().catch(() => null);
   const value = form?.get("user");
 
@@ -45,7 +50,7 @@ export async function switchDemoUser(request: Request, { accept, returnTo = "ref
     status: 303,
     headers: {
       Location: returnTo === "referer" ? refererPath(request) : "/",
-      "Set-Cookie": demoUserCookieHeader(value),
+      "Set-Cookie": demoUserCookieHeader(cookie, value),
     },
   });
 }

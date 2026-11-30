@@ -58,11 +58,16 @@ Zmienne czyta tylko serwer, nie mają prefiksu `NEXT_PUBLIC_`.
 
 ## Użytkownik demo
 
-Logowania nie ma. Wybrany użytkownik jest w ciasteczku `ofertownia-demo-user`, a warstwa serwerowa
-zamienia go na nagłówki, którym ufają usługi:
+Logowania nie ma. Wybrany użytkownik jest w ciasteczku aplikacji, a warstwa serwerowa zamienia go
+na nagłówki, którym ufają usługi:
 
-- serwis kandydata: identyfikator kandydata, domyślnie `2001` → `X-Demo-Candidate-Id`,
-- panel pracodawcy: `pracodawca:osoba`, domyślnie `1:11` → `X-Demo-Employer-Id` i `X-Demo-User-Id`.
+- serwis kandydata: ciasteczko `ofertownia-demo-candidate` z identyfikatorem kandydata, domyślnie `2001`
+  → `X-Demo-Candidate-Id`,
+- panel pracodawcy: ciasteczko `ofertownia-demo-employer` z wartością `pracodawca:osoba`, domyślnie `1:11`
+  → `X-Demo-Employer-Id` i `X-Demo-User-Id`.
+
+Każda aplikacja ma własne ciasteczko, bo przeglądarka nie rozdziela ciasteczek według portu: przy jednej
+nazwie zmiana użytkownika na `localhost:3000` zmieniałaby go też na `localhost:3001`.
 
 Przełącznik w nagłówku strony wysyła formularz do `POST /api/demo-user`, który ustawia ciasteczko.
 

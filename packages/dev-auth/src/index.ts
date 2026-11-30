@@ -1,5 +1,5 @@
 export { candidateFromCookie, candidateHeaders, DEFAULT_CANDIDATE_ID, DEMO_CANDIDATES, parseCandidateId } from "./candidate";
-export { DEMO_USER_COOKIE, demoUserCookieHeader } from "./cookie";
+export { DEMO_CANDIDATE_COOKIE, DEMO_EMPLOYER_COOKIE, demoUserCookieHeader } from "./cookie";
 export {
   DemoUserSwitcher,
   type DemoUserGroup,

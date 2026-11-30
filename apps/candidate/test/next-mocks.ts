@@ -1,3 +1,5 @@
+import { DEMO_CANDIDATE_COOKIE } from "@ofertownia/dev-auth";
+
 /** Ciasteczko kandydata demo widziane przez `cookies()` w testach komponentów serwerowych i akcji. */
 export const demoCookie: { value: string | undefined } = { value: "2003" };
 
@@ -10,7 +12,7 @@ export class RedirectSignal extends Error {
 export function mockNextHeaders() {
   return {
     cookies: async () => ({
-      get: (name: string) => (name === "ofertownia-demo-user" && demoCookie.value ? { name, value: demoCookie.value } : undefined),
+      get: (name: string) => (name === DEMO_CANDIDATE_COOKIE && demoCookie.value ? { name, value: demoCookie.value } : undefined),
     }),
   };
 }

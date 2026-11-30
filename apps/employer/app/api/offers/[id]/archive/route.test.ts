@@ -6,7 +6,7 @@ import { employerOffer } from "@/test/fixtures";
 import { OFFERS, server } from "@/test/server";
 import { POST } from "./route";
 
-function archiveRequest(cookie = "ofertownia-demo-user=2:21") {
+function archiveRequest(cookie = "ofertownia-demo-employer=2:21") {
   return new NextRequest("http://localhost:3001/api/offers/108/archive", { method: "POST", headers: { cookie } });
 }
 
@@ -72,7 +72,7 @@ describe("POST /api/offers/[id]/archive", () => {
       ),
     );
 
-    const response = await POST(archiveRequest("ofertownia-demo-user=1:11"), context("108"));
+    const response = await POST(archiveRequest("ofertownia-demo-employer=1:11"), context("108"));
 
     expect(response.status).toBe(404);
   });

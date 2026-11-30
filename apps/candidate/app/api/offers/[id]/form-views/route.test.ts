@@ -20,7 +20,7 @@ describe("POST /api/offers/[id]/form-views", () => {
     );
     const request = new NextRequest("http://localhost:3000/api/offers/101/form-views", {
       method: "POST",
-      headers: { "Content-Type": "application/json", cookie: "ofertownia-demo-user=2006" },
+      headers: { "Content-Type": "application/json", cookie: "ofertownia-demo-candidate=2006" },
       body: JSON.stringify({ source: "list" }),
     });
 

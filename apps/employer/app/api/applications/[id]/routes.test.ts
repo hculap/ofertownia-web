@@ -12,7 +12,7 @@ const context = (id: string) => ({ params: Promise.resolve({ id }) });
 function request(path: string, method: string, body?: unknown) {
   return new NextRequest(`http://localhost:3001${path}`, {
     method,
-    headers: { cookie: "ofertownia-demo-user=1:12", "Content-Type": "application/json" },
+    headers: { cookie: "ofertownia-demo-employer=1:12", "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
