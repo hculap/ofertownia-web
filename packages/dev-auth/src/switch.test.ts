@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { parseCandidateId } from "./candidate";
 import { switchDemoUser } from "./switch";
 
-function switchRequest(user: string, referer?: string) {
+function switchRequest(user: string, referer?: string, url = "http://localhost:3000/api/demo-user", host = "localhost:3000") {
   const body = new FormData();
   body.set("user", user);
-  return new Request("http://localhost:3000/api/demo-user", {
+  return new Request(url, {
     method: "POST",
     body,
-    headers: referer ? { referer } : {},
+    headers: { host, ...(referer ? { referer } : {}) },
   });
 }
 
@@ -23,8 +23,43 @@ describe("switchDemoUser", () => {
     expect(response.headers.get("set-cookie")).toMatch(/^ofertownia-demo-user=2004; Path=\/;.*HttpOnly/);
   });
 
+  it("keeps the query string of the page", async () => {
+    const response = await switchDemoUser(switchRequest("2004", "http://localhost:3000/?city=Gda%C5%84sk&src=list"), { accept });
+
+    expect(response.headers.get("location")).toBe("/?city=Gda%C5%84sk&src=list");
+  });
+
+  it("goes back to the page when the server listens on another address than the browser uses", async () => {
+    const request = switchRequest("2004", "http://localhost:3000/offers/101", "http://0.0.0.0:3000/api/demo-user");
+
+    const response = await switchDemoUser(request, { accept });
+
+    expect(response.headers.get("location")).toBe("/offers/101");
+  });
+
   it("goes home for a referer from another site", async () => {
     const response = await switchDemoUser(switchRequest("2004", "https://example.test/profile"), { accept });
+
+    expect(response.headers.get("location")).toBe("/");
+  });
+
+  it("goes home for a referer on the same host on another port", async () => {
+    const response = await switchDemoUser(switchRequest("2004", "http://localhost:3001/offers/101"), { accept });
+
+    expect(response.headers.get("location")).toBe("/");
+  });
+
+  it.each(["http://localhost:3000//example.test/profile", "http://localhost:3000/\\example.test/profile"])(
+    "goes home instead of following %s to another site",
+    async (referer) => {
+      const response = await switchDemoUser(switchRequest("2004", referer), { accept });
+
+      expect(response.headers.get("location")).toBe("/");
+    },
+  );
+
+  it("goes home without a referer", async () => {
+    const response = await switchDemoUser(switchRequest("2004"), { accept });
 
     expect(response.headers.get("location")).toBe("/");
   });

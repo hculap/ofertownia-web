@@ -7,12 +7,20 @@ export interface SwitchDemoUserOptions {
   returnTo?: "referer" | "home";
 }
 
+/**
+ * Ścieżka strony, z której wysłano formularz, gdy jest z tego samego hosta; inaczej `/`.
+ * Host porównujemy z nagłówkiem `Host`, bo w obrazie standalone `request.url` ma adres nasłuchu
+ * serwera (np. `0.0.0.0:3000`), a nie adres z przeglądarki. Ścieżki zaczynające się od `//`
+ * odrzucamy, bo przeglądarka potraktowałaby je jako adres innego serwera.
+ */
 function refererPath(request: Request): string {
   const referer = request.headers.get("referer");
   if (!referer) return "/";
   try {
     const target = new URL(referer);
-    return target.origin === new URL(request.url).origin ? `${target.pathname}${target.search}` : "/";
+    const host = request.headers.get("host") ?? new URL(request.url).host;
+    if (target.host !== host || target.pathname.startsWith("//")) return "/";
+    return `${target.pathname}${target.search}`;
   } catch {
     return "/";
   }
