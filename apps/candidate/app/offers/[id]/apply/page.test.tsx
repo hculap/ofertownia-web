@@ -52,6 +52,20 @@ describe("apply page", () => {
     expect(screen.getByRole("checkbox", { name: /przyszłych rekrutacji/ })).toBeChecked();
   });
 
+  it("does not show the form to a candidate the service does not know", async () => {
+    const notFound = () =>
+      HttpResponse.json({ title: "Nie znaleziono", status: 404 }, { status: 404, headers: { "Content-Type": "application/problem+json" } });
+    server.use(
+      http.get(`${CANDIDATES}/candidate/profile`, notFound),
+      http.get(`${CANDIDATES}/candidate/consents`, notFound),
+    );
+
+    await renderApply();
+
+    expect(screen.getByRole("status")).toHaveTextContent("Nie znaleziono Twojego profilu kandydata");
+    expect(screen.queryByRole("button", { name: "Wyślij aplikację" })).not.toBeInTheDocument();
+  });
+
   it("does not show the form for an expired offer", async () => {
     await renderApply(offerDetails({ status: "expired" }));
 

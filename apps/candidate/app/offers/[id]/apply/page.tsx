@@ -2,9 +2,8 @@ import { ProfilePreview } from "@/components/ProfilePreview";
 import { RecordView } from "@/components/RecordView";
 import { currentCandidateId } from "@/lib/demo-user";
 import { acceptsApplications, getOffer } from "@/lib/offers";
-import { getProfile } from "@/lib/profile";
+import { getConsents, getProfile } from "@/lib/profile";
 import { firstValue, parseId, parseSource, type SearchParams } from "@/lib/search-params";
-import { candidatesApi } from "@/lib/services";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,14 +48,13 @@ export default async function ApplyPage({
   }
 
   const candidateId = await currentCandidateId();
-  const [profile, consents] = await Promise.all([getProfile(candidateId), candidatesApi(candidateId).getConsents()]);
-  const futureConsentGranted = consents.items.some((consent) => consent.type === "future_recruitment" && consent.granted);
+  const [profile, consents] = await Promise.all([getProfile(candidateId), getConsents(candidateId)]);
 
   return (
     <div className="narrow">
       <RecordView endpoint={`/api/offers/${offer.id}/form-views`} source={source} />
       {header}
-      {profile === null ? (
+      {profile === null || consents === null ? (
         <p className="notice notice--warning" role="status">
           Nie znaleziono Twojego profilu kandydata, więc nie możesz teraz aplikować.
         </p>
@@ -72,7 +70,7 @@ export default async function ApplyPage({
           <ApplicationForm
             offerId={offer.id}
             source={source}
-            futureConsentGranted={futureConsentGranted}
+            futureConsentGranted={consents.some((consent) => consent.type === "future_recruitment" && consent.granted)}
             action={submitApplication}
           />
         </>
