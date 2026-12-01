@@ -41,7 +41,12 @@ export async function switchDemoUser(
 
   if (typeof value !== "string" || !accept(value)) {
     return Response.json(
-      { title: "Nieprawidłowe dane", status: 400, errors: { user: ["Wybierz użytkownika z listy."] } },
+      {
+        type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+        title: "Nieprawidłowe dane",
+        status: 400,
+        errors: { user: ["Wybierz użytkownika z listy."] },
+      },
       { status: 400, headers: { "Content-Type": "application/problem+json" } },
     );
   }

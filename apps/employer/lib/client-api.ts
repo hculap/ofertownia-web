@@ -5,10 +5,12 @@ const DEFAULT_MESSAGE = "Nie udało się wykonać operacji. Spróbuj ponownie.";
 /** Wynik wywołania: dane z odpowiedzi (`null`, gdy odpowiedź jest pusta) albo komunikat błędu do pokazania. */
 export type RouteResult<T> = { ok: true; data: T | null } | { ok: false; message: string };
 
+/** Komunikat z problem details: `detail`, a dla błędu walidacji pierwszy komunikat przy polu. */
 async function problemMessage(response: Response): Promise<string> {
   try {
-    const problem = (await response.json()) as { detail?: string; title?: string };
-    return problem.detail ?? problem.title ?? DEFAULT_MESSAGE;
+    const problem = (await response.json()) as { detail?: string; title?: string; errors?: Record<string, unknown> };
+    const fieldMessage = Object.values(problem.errors ?? {}).flat()[0];
+    return problem.detail ?? (typeof fieldMessage === "string" ? fieldMessage : undefined) ?? problem.title ?? DEFAULT_MESSAGE;
   } catch {
     return DEFAULT_MESSAGE;
   }

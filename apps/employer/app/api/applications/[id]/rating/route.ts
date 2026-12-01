@@ -2,7 +2,7 @@ import { employerFromRequest } from "@/lib/demo-user";
 import { readJsonObject } from "@/lib/http";
 import { parseId } from "@/lib/params";
 import { employerApis } from "@/lib/services";
-import { errorResponse, problemResponse } from "@ofertownia/api-client";
+import { errorResponse, problemResponse, validationProblemResponse } from "@ofertownia/api-client";
 import type { NextRequest } from "next/server";
 
 /** Ocena aplikacji w skali 1–5. */
@@ -14,7 +14,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   const body = await readJsonObject(request);
   const rating = body?.rating;
   if (typeof rating !== "number" || !Number.isInteger(rating) || rating < 1 || rating > 5) {
-    return problemResponse(400, "Nieprawidłowe dane", "Ocena musi być liczbą od 1 do 5.");
+    return validationProblemResponse({ rating: ["Ocena musi być liczbą od 1 do 5."] });
   }
 
   try {

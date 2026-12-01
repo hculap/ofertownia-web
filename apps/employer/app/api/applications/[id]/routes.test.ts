@@ -52,13 +52,22 @@ describe("application route handlers", () => {
     const response = await putStage(request("/api/applications/30001/stage", "PUT", { stage: "hired!" }), context("30001"));
 
     expect(response.status).toBe(400);
-    await expect(response.json()).resolves.toMatchObject({ detail: "Wybierz etap z listy." });
+    await expect(response.json()).resolves.toEqual({
+      type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      title: "Nieprawidłowe dane",
+      status: 400,
+      errors: { stage: ["Wybierz etap z listy."] },
+    });
   });
 
   it.each([0, 6, 2.5, "5", null])("rejects rating %s", async (rating) => {
     const response = await putRating(request("/api/applications/30001/rating", "PUT", { rating }), context("30001"));
 
     expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toMatchObject({
+      title: "Nieprawidłowe dane",
+      errors: { rating: ["Ocena musi być liczbą od 1 do 5."] },
+    });
   });
 
   it("passes not found from the service through", async () => {

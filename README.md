@@ -95,14 +95,17 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 }
 ```
 
-1. Parametry z adresu i treść żądania sprawdzamy na miejscu (błędny identyfikator to 404, złe dane 400).
+1. Parametry z adresu i treść żądania sprawdzamy na miejscu: błędny identyfikator to 404 (`problemResponse`),
+   złe dane to 400 z `validationProblemResponse({ pole: ["komunikat"] })`, w tym samym kształcie co błędy
+   walidacji usług (`type`, `title`, `status`, `errors`).
 2. Użytkownika demo bierzemy z ciasteczka żądania (`employerFromRequest`, `candidateIdFromRequest`).
 3. Usługę wołamy klientem z `@ofertownia/api-client`; klient dokłada nagłówki demo.
 4. Błąd usługi (np. 409 z wyjaśnieniem) `errorResponse` oddaje przeglądarce jako problem details
    z tym samym statusem, a brak odpowiedzi usługi jako 502.
 
 Po stronie przeglądarki komponent kliencki woła `fetch("/api/offers/101/archive", { method: "POST" })`,
-pokazuje `detail` z odpowiedzi błędu i po sukcesie odświeża dane strony (`router.refresh()`).
+pokazuje komunikat z odpowiedzi błędu (`detail`, a przy błędzie walidacji pierwszy komunikat z `errors`)
+i po sukcesie odświeża dane strony (`router.refresh()`).
 Testy takich handlerów są obok nich, np. `archive/route.test.ts` (MSW udaje usługę).
 
 ## Kontrakty i typy

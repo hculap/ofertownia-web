@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { ApiError } from "./problem";
-import { errorResponse, problemResponse } from "./route";
+import { errorResponse, problemResponse, validationProblemResponse } from "./route";
 
 describe("errorResponse", () => {
   it("passes the service problem through", async () => {
@@ -33,5 +33,20 @@ describe("problemResponse", () => {
 
     expect(response.status).toBe(404);
     await expect(response.json()).resolves.toEqual({ title: "Nie znaleziono", status: 404, detail: "Nie znaleziono ogłoszenia." });
+  });
+});
+
+describe("validationProblemResponse", () => {
+  it("uses the same shape as validation errors from the services", async () => {
+    const response = validationProblemResponse({ stage: ["Wybierz etap z listy."] });
+
+    expect(response.status).toBe(400);
+    expect(response.headers.get("content-type")).toBe("application/problem+json");
+    await expect(response.json()).resolves.toEqual({
+      type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      title: "Nieprawidłowe dane",
+      status: 400,
+      errors: { stage: ["Wybierz etap z listy."] },
+    });
   });
 });

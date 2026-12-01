@@ -8,6 +8,14 @@ export interface ProblemDetails {
   errors?: Record<string, string[]>;
 }
 
+/** Typ problemu, którym usługi oznaczają błędy walidacji (400). */
+export const VALIDATION_PROBLEM_TYPE = "https://tools.ietf.org/html/rfc9110#section-15.5.1";
+
+/** Błąd walidacji w kształcie, który zwracają usługi: komunikaty po polsku według nazwy pola. */
+export function validationProblem(errors: Record<string, string[]>): ProblemDetails {
+  return { type: VALIDATION_PROBLEM_TYPE, title: "Nieprawidłowe dane", status: 400, errors };
+}
+
 /** Odpowiedź usługi z kodem błędu (4xx lub 5xx). */
 export class ApiError extends Error {
   override readonly name = "ApiError";

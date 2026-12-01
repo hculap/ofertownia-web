@@ -76,6 +76,11 @@ describe("switchDemoUser", () => {
 
     expect(response.status).toBe(400);
     expect(response.headers.get("set-cookie")).toBeNull();
-    await expect(response.json()).resolves.toMatchObject({ errors: { user: ["Wybierz użytkownika z listy."] } });
+    await expect(response.json()).resolves.toEqual({
+      type: "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+      title: "Nieprawidłowe dane",
+      status: 400,
+      errors: { user: ["Wybierz użytkownika z listy."] },
+    });
   });
 });

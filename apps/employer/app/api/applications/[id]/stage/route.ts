@@ -2,7 +2,7 @@ import { employerFromRequest } from "@/lib/demo-user";
 import { readJsonObject } from "@/lib/http";
 import { parseId, parseStage } from "@/lib/params";
 import { employerApis } from "@/lib/services";
-import { errorResponse, problemResponse } from "@ofertownia/api-client";
+import { errorResponse, problemResponse, validationProblemResponse } from "@ofertownia/api-client";
 import type { NextRequest } from "next/server";
 
 /** Zmiana etapu aplikacji, także odrzucenie (etap `rejected`). */
@@ -14,7 +14,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   const body = await readJsonObject(request);
   const stage = parseStage(typeof body?.stage === "string" ? body.stage : undefined);
   if (!stage) {
-    return problemResponse(400, "Nieprawidłowe dane", "Wybierz etap z listy.");
+    return validationProblemResponse({ stage: ["Wybierz etap z listy."] });
   }
 
   try {
