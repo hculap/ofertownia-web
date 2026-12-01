@@ -22,12 +22,12 @@ export function OfferActions({ offer }: { offer: Pick<EmployerOffer, "id" | "tit
     if (action === "archive" && !window.confirm(`Zarchiwizować ogłoszenie „${offer.title}”?`)) return;
     setPending(action);
     setError(null);
-    const message = await callRoute(`/api/offers/${offer.id}/${action}`, "POST");
+    const result = await callRoute(`/api/offers/${offer.id}/${action}`, "POST");
     setPending(null);
-    if (message) {
-      setError(message);
-    } else {
+    if (result.ok) {
       router.refresh();
+    } else {
+      setError(result.message);
     }
   }
 

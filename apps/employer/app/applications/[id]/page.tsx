@@ -80,12 +80,7 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
         <aside>
           <section className="panel" aria-labelledby="ocena">
             <h2 id="ocena">Etap i ocena</h2>
-            <ApplicationReview
-              key={`${application.stage}-${application.rating}`}
-              applicationId={application.id}
-              stage={application.stage}
-              rating={application.rating}
-            />
+            <ApplicationReview applicationId={application.id} stage={application.stage} rating={application.rating} />
           </section>
 
           <section className="panel" aria-labelledby="historia">

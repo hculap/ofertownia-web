@@ -1,7 +1,7 @@
 "use client";
 
 import { callRoute } from "@/lib/client-api";
-import type { ApplicationStage } from "@ofertownia/api-client";
+import type { ApplicationStage, StageChangeResult } from "@ofertownia/api-client";
 import { APPLICATION_STAGES, Button, stageLabels } from "@ofertownia/ui";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
@@ -16,25 +16,50 @@ interface ApplicationReviewProps {
 
 type Pending = "stage" | "reject" | "rating" | null;
 
-/** Etap i ocena aplikacji. Zapis idzie przez route handlery aplikacji, potem odświeżamy dane strony. */
+/**
+ * Etap i ocena aplikacji. Zapis idzie przez route handlery aplikacji, potem odświeżamy dane strony.
+ * Po odświeżeniu komponent zostaje na miejscu (komunikat o zapisie nie znika), a wybrany etap
+ * dostosowujemy do etapu, który przyszedł z serwera.
+ */
 export function ApplicationReview({ applicationId, stage, rating }: ApplicationReviewProps) {
   const router = useRouter();
   const stageId = useId();
   const [selectedStage, setSelectedStage] = useState<ApplicationStage>(stage);
+  const [lastStage, setLastStage] = useState<ApplicationStage>(stage);
   const [pending, setPending] = useState<Pending>(null);
   const [message, setMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null);
 
-  async function save(kind: Exclude<Pending, null>, url: string, body: unknown, success: string) {
-    setPending(kind);
-    setMessage(null);
-    const error = await callRoute(url, "PUT", body);
-    setPending(null);
-    setMessage(error ? { kind: "error", text: error } : { kind: "success", text: success });
-    if (!error) router.refresh();
+  if (stage !== lastStage) {
+    setLastStage(stage);
+    setSelectedStage(stage);
   }
 
-  const changeStage = (next: ApplicationStage, kind: "stage" | "reject") =>
-    save(kind, `/api/applications/${applicationId}/stage`, { stage: next }, `Zapisano etap: ${stageLabels[next]}.`);
+  async function changeStage(next: ApplicationStage, kind: "stage" | "reject") {
+    setPending(kind);
+    setMessage(null);
+    const result = await callRoute<StageChangeResult>(`/api/applications/${applicationId}/stage`, "PUT", { stage: next });
+    setPending(null);
+    if (!result.ok) {
+      setMessage({ kind: "error", text: result.message });
+      return;
+    }
+    const label = stageLabels[next];
+    setMessage({ kind: "success", text: result.data?.changed === false ? `Etap bez zmian: ${label}.` : `Zapisano etap: ${label}.` });
+    router.refresh();
+  }
+
+  async function rate(value: number) {
+    setPending("rating");
+    setMessage(null);
+    const result = await callRoute(`/api/applications/${applicationId}/rating`, "PUT", { rating: value });
+    setPending(null);
+    if (!result.ok) {
+      setMessage({ kind: "error", text: result.message });
+      return;
+    }
+    setMessage({ kind: "success", text: `Zapisano ocenę ${value} z 5.` });
+    router.refresh();
+  }
 
   return (
     <div className="review">
@@ -77,7 +102,7 @@ export function ApplicationReview({ applicationId, stage, rating }: ApplicationR
             aria-pressed={rating === value}
             aria-label={`Ocena ${value} z 5`}
             disabled={pending === "rating"}
-            onClick={() => save("rating", `/api/applications/${applicationId}/rating`, { rating: value }, `Zapisano ocenę ${value} z 5.`)}
+            onClick={() => rate(value)}
           >
             {value}
           </Button>
