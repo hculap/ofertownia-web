@@ -114,8 +114,9 @@ export interface paths {
          * Aplikacje na ogłoszenie pracodawcy
          * @description - Właściciela ogłoszenia usługa sprawdza w usłudze ogłoszeń (`GET /internal/offers/{id}`).
          *       Ogłoszenie innego pracodawcy albo nieistniejące: 404 „Nie znaleziono ogłoszenia.”
-         *     - Podsumowania kandydatów pobiera jednym wywołaniem dla całej listy
-         *       (`POST /internal/candidates/summaries` w usłudze kandydatów).
+         *     - Podsumowania kandydatów pobiera zbiorczo (`POST /internal/candidates/summaries` w usłudze
+         *       kandydatów): jedno wywołanie na każde 500 różnych kandydatów, bo tyle usługa kandydatów
+         *       przyjmuje naraz. Zwykle wystarcza jedno wywołanie dla całej listy.
          *     - Aplikacje od najnowszej (`submittedAt` malejąco). Bez stronicowania.
          */
         get: operations["listOfferApplications"];
@@ -612,7 +613,10 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Aplikacja przyjęta. */
+            /**
+             * @description Aplikacja przyjęta. Odpowiedź nie ma nagłówka `Location`: kandydat nie ma osobnego adresu
+             *     pojedynczej aplikacji, swoje aplikacje widzi w `GET /candidate/applications`.
+             */
             201: {
                 headers: {
                     [name: string]: unknown;
