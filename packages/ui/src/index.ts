@@ -9,3 +9,4 @@ export { Tile, type TileProps } from "./Tile";
 export { cx } from "./cx";
 export { formatAmount, formatDate, formatDateTime, formatSalary } from "./format";
 export * from "./labels";
+export { splitParagraphs } from "./text";

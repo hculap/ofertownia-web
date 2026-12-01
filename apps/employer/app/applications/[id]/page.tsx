@@ -4,7 +4,7 @@ import { currentEmployer } from "@/lib/demo-user";
 import { getEmployerDirectory, personName } from "@/lib/directory";
 import { getApplicationOrNotFound, getEmployerOfferOrNotFound } from "@/lib/offers";
 import { parseId } from "@/lib/params";
-import { FormattedDate, labelFor, sourceLabels, stageLabels } from "@ofertownia/ui";
+import { FormattedDate, labelFor, sourceLabels, splitParagraphs, stageLabels } from "@ofertownia/ui";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,6 +30,7 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
     currentEmployer(),
   ]);
   const { candidate } = application;
+  const coverLetter = splitParagraphs(application.coverLetter);
 
   return (
     <>
@@ -66,13 +67,10 @@ export default async function ApplicationPage({ params }: ApplicationPageProps) 
 
           <section className="panel" aria-labelledby="list">
             <h2 id="list">List motywacyjny</h2>
-            {application.coverLetter.trim() === "" ? (
+            {coverLetter.length === 0 ? (
               <p className="muted">Kandydat nie dołączył listu motywacyjnego.</p>
             ) : (
-              application.coverLetter
-                .split(/\n{2,}/)
-                .filter((paragraph) => paragraph.trim() !== "")
-                .map((paragraph, index) => <p key={index}>{paragraph}</p>)
+              coverLetter.map((paragraph, index) => <p key={index}>{paragraph}</p>)
             )}
           </section>
         </div>

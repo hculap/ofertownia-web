@@ -57,6 +57,18 @@ describe("application page", () => {
     await waitFor(() => expect(viewed).toEqual(["30001"]));
   });
 
+  it("splits a cover letter sent with Windows line endings into paragraphs", async () => {
+    serve(applicationDetails({ coverLetter: "Dzień dobry,\r\n\r\nchętnie dołączę do zespołu.\r\nPozdrawiam" }));
+
+    await renderPage();
+
+    const letter = screen.getByRole("region", { name: "List motywacyjny" });
+    const paragraphs = letter.querySelectorAll("p");
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0]).toHaveTextContent("Dzień dobry,");
+    expect(paragraphs[1]).toHaveTextContent("chętnie dołączę do zespołu. Pozdrawiam");
+  });
+
   it("says when there is no cover letter and the candidate is anonymized", async () => {
     serve(
       applicationDetails({

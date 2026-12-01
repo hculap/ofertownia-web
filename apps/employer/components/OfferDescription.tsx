@@ -1,5 +1,5 @@
 import type { EmployerOfferDetails } from "@ofertownia/api-client";
-import { categoryLabels, formatSalary, labelFor } from "@ofertownia/ui";
+import { categoryLabels, formatSalary, labelFor, splitParagraphs } from "@ofertownia/ui";
 
 export function OfferDescription({ offer }: { offer: EmployerOfferDetails }) {
   return (
@@ -14,12 +14,9 @@ export function OfferDescription({ offer }: { offer: EmployerOfferDetails }) {
           <dd>{formatSalary(offer.salaryMin, offer.salaryMax)}</dd>
         </div>
       </dl>
-      {offer.description
-        .split(/\n{2,}/)
-        .filter((paragraph) => paragraph.trim() !== "")
-        .map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
+      {splitParagraphs(offer.description).map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
     </div>
   );
 }
