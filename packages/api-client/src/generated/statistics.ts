@@ -71,18 +71,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /**
-         * @description Liczby według źródła, z którego kandydat trafił do ogłoszenia: z listy (`list`), z wyszukiwania
-         *     po słowie (`search`) albo z bezpośredniego linku (`direct`). Źródło bez zdarzeń ma wartość 0.
-         */
-        SourceCounts: {
-            /** Format: int32 */
-            list: number;
-            /** Format: int32 */
-            search: number;
-            /** Format: int32 */
-            direct: number;
-        };
         OfferStatsList: {
             items: components["schemas"]["OfferStatsSummary"][];
         };
@@ -119,14 +107,11 @@ export interface components {
              * @description Aplikacje, których nikt z firmy jeszcze nie otworzył i które nie są odrzucone.
              */
             toReview: number;
-            /** @description Wyświetlenia formularza aplikacji tego ogłoszenia. */
-            formViews: {
-                /** Format: int32 */
-                total: number;
-                bySource: components["schemas"]["SourceCounts"];
-            };
-            /** @description Aplikacje według źródła. */
-            applicationsBySource: components["schemas"]["SourceCounts"];
+            /**
+             * Format: int32
+             * @description Liczba wyświetleń formularza aplikacji tego ogłoszenia.
+             */
+            formViews: number;
         };
         /** @description Błąd w formacie RFC 9457. */
         ProblemDetails: {
@@ -275,19 +260,7 @@ export interface operations {
                      *       "applications": 45,
                      *       "candidates": 42,
                      *       "toReview": 7,
-                     *       "formViews": {
-                     *         "total": 180,
-                     *         "bySource": {
-                     *           "list": 90,
-                     *           "search": 60,
-                     *           "direct": 30
-                     *         }
-                     *       },
-                     *       "applicationsBySource": {
-                     *         "list": 20,
-                     *         "search": 15,
-                     *         "direct": 10
-                     *       }
+                     *       "formViews": 180
                      *     }
                      */
                     "application/json": components["schemas"]["OfferStats"];

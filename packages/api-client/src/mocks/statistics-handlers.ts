@@ -11,7 +11,6 @@ interface OfferStatsData {
   applications: number;
   candidates: number;
   toReview: number;
-  applicationsBySource: OfferStats["applicationsBySource"];
   formViews: OfferStats["formViews"];
   offerViewsDaily: Record<string, number>;
 }
@@ -20,7 +19,6 @@ const STATS: Record<string, OfferStatsData> = statsData;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_RANGE_DAYS = 366;
-const NO_SOURCES = { list: 0, search: 0, direct: 0 };
 
 function parseDate(value: string): number | null {
   if (!DATE.test(value)) return null;
@@ -35,8 +33,7 @@ function offerStats(offerId: number): OfferStats {
     applications: data?.applications ?? 0,
     candidates: data?.candidates ?? 0,
     toReview: data?.toReview ?? 0,
-    formViews: data?.formViews ?? { total: 0, bySource: NO_SOURCES },
-    applicationsBySource: data?.applicationsBySource ?? NO_SOURCES,
+    formViews: data?.formViews ?? 0,
   };
 }
 

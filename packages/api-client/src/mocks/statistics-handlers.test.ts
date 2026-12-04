@@ -38,8 +38,7 @@ describe("statistics mocks", () => {
       applications: 60,
       candidates: 59,
       toReview: 12,
-      formViews: { total: 300, bySource: { list: 140, search: 100, direct: 60 } },
-      applicationsBySource: { list: 25, search: 20, direct: 15 },
+      formViews: 300,
     });
   });
 

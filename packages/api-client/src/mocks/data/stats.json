@@ -4,19 +4,7 @@
     "applications": 60,
     "candidates": 59,
     "toReview": 12,
-    "applicationsBySource": {
-      "list": 25,
-      "search": 20,
-      "direct": 15
-    },
-    "formViews": {
-      "total": 300,
-      "bySource": {
-        "list": 140,
-        "search": 100,
-        "direct": 60
-      }
-    },
+    "formViews": 300,
     "offerViewsDaily": {
       "D-18": 248,
       "D-17": 257,
@@ -40,19 +28,7 @@
     "applications": 0,
     "candidates": 0,
     "toReview": 0,
-    "applicationsBySource": {
-      "list": 0,
-      "search": 0,
-      "direct": 0
-    },
-    "formViews": {
-      "total": 5,
-      "bySource": {
-        "list": 3,
-        "search": 1,
-        "direct": 1
-      }
-    },
+    "formViews": 5,
     "offerViewsDaily": {
       "D-4": 14,
       "D-3": 9,
@@ -65,19 +41,7 @@
     "applications": 15,
     "candidates": 15,
     "toReview": 3,
-    "applicationsBySource": {
-      "list": 9,
-      "search": 4,
-      "direct": 2
-    },
-    "formViews": {
-      "total": 76,
-      "bySource": {
-        "list": 41,
-        "search": 26,
-        "direct": 9
-      }
-    },
+    "formViews": 76,
     "offerViewsDaily": {
       "D-40": 42,
       "D-39": 40,
@@ -121,19 +85,7 @@
     "applications": 8,
     "candidates": 8,
     "toReview": 1,
-    "applicationsBySource": {
-      "list": 2,
-      "search": 2,
-      "direct": 4
-    },
-    "formViews": {
-      "total": 43,
-      "bySource": {
-        "list": 10,
-        "search": 12,
-        "direct": 21
-      }
-    },
+    "formViews": 43,
     "offerViewsDaily": {
       "D-75": 60,
       "D-74": 60,
@@ -173,19 +125,7 @@
     "applications": 20,
     "candidates": 20,
     "toReview": 4,
-    "applicationsBySource": {
-      "list": 9,
-      "search": 7,
-      "direct": 4
-    },
-    "formViews": {
-      "total": 80,
-      "bySource": {
-        "list": 29,
-        "search": 35,
-        "direct": 16
-      }
-    },
+    "formViews": 80,
     "offerViewsDaily": {
       "D-60": 57,
       "D-59": 49,
@@ -225,19 +165,7 @@
     "applications": 0,
     "candidates": 0,
     "toReview": 0,
-    "applicationsBySource": {
-      "list": 0,
-      "search": 0,
-      "direct": 0
-    },
-    "formViews": {
-      "total": 0,
-      "bySource": {
-        "list": 0,
-        "search": 0,
-        "direct": 0
-      }
-    },
+    "formViews": 0,
     "offerViewsDaily": {}
   },
   "107": {
@@ -245,19 +173,7 @@
     "applications": 16,
     "candidates": 16,
     "toReview": 1,
-    "applicationsBySource": {
-      "list": 11,
-      "search": 4,
-      "direct": 1
-    },
-    "formViews": {
-      "total": 71,
-      "bySource": {
-        "list": 36,
-        "search": 26,
-        "direct": 9
-      }
-    },
+    "formViews": 71,
     "offerViewsDaily": {
       "D-3": 36,
       "D-2": 40,
@@ -269,19 +185,7 @@
     "applications": 10,
     "candidates": 10,
     "toReview": 2,
-    "applicationsBySource": {
-      "list": 4,
-      "search": 5,
-      "direct": 1
-    },
-    "formViews": {
-      "total": 58,
-      "bySource": {
-        "list": 24,
-        "search": 24,
-        "direct": 10
-      }
-    },
+    "formViews": 58,
     "offerViewsDaily": {
       "D-15": 32,
       "D-14": 25,
